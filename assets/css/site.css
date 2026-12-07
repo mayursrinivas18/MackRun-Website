@@ -383,7 +383,7 @@ ul, ol { margin: 0; padding: 0; }
 .site-footer__col a { text-decoration: none; }
 .site-footer__col a:hover { color: var(--on-dark); text-decoration: underline; text-underline-offset: 3px; }
 .site-footer__bottom { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px 48px; padding-top: 28px; font-size: 13px; color: var(--on-dark-3); }
-.site-footer__legal { max-width: 82ch; justify-self: end; text-align: right; }
+.site-footer__legal { max-width: 82ch; justify-self: end; text-align: left; text-wrap: pretty; }
 
 /* ── Contact ─────────────────────────────────────────────────────── */
 
