@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MackRun for clinics | See Achilles recovery between visits</title>
-<meta name="description" content="A small pod worn just above the ankle tracks wear time, exercises, walking and tendon loading at home. Your dashboard shows how each patient is progressing before they walk back in for the next session.">
-<meta name="theme-color" content="#FBF8F7">
-<link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>MackRun for Clinics & Patients | See the days between visits</title>
+<meta name="description" content="Patients wear a small pod at home. The clinic dashboard shows wear time, home exercises, daily activity and impact load before the next session.">
+<meta name="theme-color" content="#1C1618">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/img/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/site.css">
-<link rel="stylesheet" href="../assets/css/clinics.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -19,420 +19,257 @@
 <header class="site-header">
   <div class="container site-header__bar">
     <a class="brand" href="../" aria-label="MackRun home">
-      <img src="../assets/img/logo.svg" alt="" width="30" height="30">
+      <img src="../assets/img/logo-light.svg" alt="" width="28" height="28">
       <span>MackRun</span>
     </a>
     <nav class="nav" aria-label="Main">
-      <a href="../clinics/" aria-current="page">For clinics</a>
-      <a href="../athletes/">For patients &amp; athletes</a>
-      <a href="../pod/">The pod</a>
+      <a href="../clinics/" aria-current="page">Clinics & Patients</a>
+      <a href="../athletes-coaches/">Athletes & Coaches</a>
+      <a href="../pod/">The Pod</a>
       <a href="../contact/">Contact</a>
     </nav>
-    <a class="btn btn--dark btn--sm" href="../contact/?role=clinic">Request a pilot</a>
+    <a class="btn btn--primary btn--sm" href="../contact/">Request a pilot</a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
       <span class="menu-toggle__bar"></span><span class="menu-toggle__bar"></span><span class="menu-toggle__bar"></span>
     </button>
   </div>
   <div class="mobile-menu container" id="mobile-menu">
     <nav class="mobile-menu__list" aria-label="Main">
-      <a href="../clinics/" aria-current="page">For clinics <span aria-hidden="true">→</span></a>
-      <a href="../athletes/">For patients &amp; athletes <span aria-hidden="true">→</span></a>
-      <a href="../pod/">The pod <span aria-hidden="true">→</span></a>
-      <a href="../contact/">Contact <span aria-hidden="true">→</span></a>
+      <a href="../clinics/" aria-current="page">Clinics & Patients</a>
+      <a href="../athletes-coaches/">Athletes & Coaches</a>
+      <a href="../pod/">The Pod</a>
+      <a href="../contact/">Contact</a>
     </nav>
     <div class="mobile-menu__actions">
-      <a class="btn btn--oxblood" href="../contact/?role=clinic">Request a clinic pilot</a>
-      <a class="btn btn--outline" href="../contact/?role=athlete">Get involved as an athlete</a>
+      <a class="btn btn--primary" href="../contact/?role=clinic">Request a clinic pilot</a>
+      <a class="btn btn--line" href="../contact/?role=coach">Talk to us about your team</a>
     </div>
   </div>
 </header>
 
 <main id="main">
 
-  <!-- Hero -->
-  <section class="clinics-hero">
-    <div class="container clinics-hero__grid">
-      <div>
-        <span class="chip">For clinics</span>
-        <h1 class="h1 clinics-hero__title">See Achilles recovery between visits</h1>
-        <p class="lede clinics-hero__lede">A small pod worn just above the ankle tracks wear time, exercises, walking and tendon loading at home. Your dashboard shows how each patient is progressing before they walk back in for the next session.</p>
-        <div class="btn-row">
-          <a class="btn btn--dark" href="../contact/?role=clinic">Request a clinic pilot</a>
-          <a class="btn btn--outline" href="#how-it-works">See how it works</a>
-        </div>
-      </div>
-      <figure class="clinics-hero__figure">
-        <div class="media clinics-hero__media">
-          <img src="../assets/img/pod-quarter.jpg" alt="An oxblood MackRun pod lying next to a US quarter for scale" width="1920" height="1080">
-        </div>
-        <figcaption class="caption clinics-hero__caption">Worn on the lower shin, above the ankle bone. Shown next to a US quarter.</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- The gap -->
-  <section class="section" aria-labelledby="gap-title">
+  <section class="band band--stage has-bg" aria-labelledby="hero-title">
+    <div class="bg-render bg-render--right" aria-hidden="true"><img src="../assets/img/pod-ankle.jpg" alt="" width="1920" height="1080" fetchpriority="high"></div>
     <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">The gap</p>
-        <h2 class="h2" id="gap-title">Most of rehab happens where no one can see it</h2>
-      </div>
-
-      <figure class="gap-chart">
-        <div class="gap-chart__head">
-          <h3 class="gap-chart__title">168 days of rehab. Clinic visits once a week.</h3>
-          <ul class="gap-chart__legend">
-            <li><span class="key key--line" aria-hidden="true"></span>Loading at home, every day</li>
-            <li><span class="key key--band" aria-hidden="true"></span>The PT's plan</li>
-            <li><span class="key key--dot" aria-hidden="true"></span>Clinic visits</li>
-          </ul>
-        </div>
-        <div class="gap-chart__scroll">
-          <div class="gap-chart__plot">
-            <ol class="gap-chart__phases" aria-label="Rehab phases">
-              <li>Walking boot</li>
-              <li>Heel raises</li>
-              <li>Jogging</li>
-              <li>Hop tests</li>
-            </ol>
-            <svg class="gap-chart__svg" viewBox="0 0 1118 240" fill="none" role="img" aria-label="Daily loading at home rises steadily over 24 weeks within the band of the PT's plan, while clinic visits capture only one day each week.">
-              <defs><clipPath id="gap-chart-clip"><rect width="1118" height="240"/></clipPath></defs>
-              <g clip-path="url(#gap-chart-clip)">
-                <path d="M0 195.864L1118 36.15V86.0607L0 225.811V195.864Z" fill="#F1E7E4"/>
-                <path d="M0 217.825C39.9286 215.829 59.8928 209.839 89.8393 211.836C119.786 213.832 139.75 200.855 169.696 203.85C199.643 206.845 219.607 191.871 249.554 195.864C279.5 199.857 299.464 177.896 329.411 185.882C359.357 193.868 379.321 165.918 409.268 171.907C439.214 177.896 449.196 163.921 479.143 153.939C509.089 143.957 539.036 145.954 559 149.946C578.964 153.939 608.911 123.993 638.857 131.979C668.804 139.964 688.768 114.011 718.714 116.007C748.661 118.004 768.625 98.0393 798.571 104.029C828.518 110.018 848.482 80.0714 878.429 88.0571C908.375 96.0429 928.339 72.0857 958.286 68.0929C988.232 64.1 1008.2 62.1036 1038.14 54.1179C1068.09 46.1321 1088.05 48.1286 1118 42.1393" stroke="#7B2D2B" stroke-width="2.99464"/>
-                <g fill="#fff" stroke="#1F1A1B" stroke-width="2.49554">
-                  <circle cx="46.916" cy="211.836" r="5.989"/>
-                  <circle cx="139.75" cy="201.854" r="5.989"/>
-                  <circle cx="232.584" cy="193.868" r="5.989"/>
-                  <circle cx="326.416" cy="184.884" r="5.989"/>
-                  <circle cx="419.25" cy="169.911" r="5.989"/>
-                  <circle cx="512.084" cy="150.945" r="5.989"/>
-                  <circle cx="605.916" cy="135.971" r="5.989"/>
-                  <circle cx="698.75" cy="118.004" r="5.989"/>
-                  <circle cx="791.584" cy="102.032" r="5.989"/>
-                  <circle cx="885.416" cy="86.061" r="5.989"/>
-                  <circle cx="978.25" cy="66.096" r="5.989"/>
-                  <circle cx="1071.084" cy="50.125" r="5.989"/>
-                </g>
-              </g>
-            </svg>
-            <div class="gap-chart__axis" aria-hidden="true">
-              <span>Week 0</span><span>4</span><span>8</span><span>12</span><span>16</span><span>20</span><span>24</span>
-            </div>
-          </div>
-        </div>
-        <figcaption class="gap-chart__foot">
-          <span>Recovery trend over time.</span>
-          <span>Without a wearable, a PT sees a patient on the circled days; everything in between must be self-reported (unreliable).</span>
-        </figcaption>
-      </figure>
-
-      <div class="gap-copy">
-        <p class="gap-copy__lead">Patients spend a few hours a week in the clinic and the rest of the week on their own.</p>
-        <div class="gap-copy__body">
-          <p>Whether they wore the boot, did their heel raises, or pushed too hard on a good day usually comes down to what they remember at the next appointment. Progress decisions rest on those snapshots, which can be unreliable at times.</p>
-          <p><strong>MackRun fills in the days between.</strong> It measures what the tendon is actually doing at home, so you and your patient can make the next decision with the whole week in view.</p>
+      <div class="hero__copy">
+        <p class="audience__who">Clinics &amp; Patients</p>
+        <h1 class="h1" id="hero-title">See the days between visits.</h1>
+        <p class="lede">Your patients wear a small pod at home. Your dashboard shows wear time, home exercises, daily activity and impact load, so the next session starts with the whole week in view.</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="../contact/?role=clinic">Request a clinic pilot</a>
+          <a class="btn btn--line" href="#how-it-works">How it works</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- How it works -->
-  <section class="section section--blush" id="how-it-works" aria-labelledby="how-title">
+  <section class="band band--cream" aria-labelledby="gap-title">
     <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">How it works</p>
-        <h2 class="h2" id="how-title">Three steps. No extra work for anyone.</h2>
+      <div class="head head--row">
+        <h2 class="h2" id="gap-title">A week has 168 hours. A visit covers one.</h2>
+        <p class="lede">Whether a patient did their exercises, stayed active or did too much on a good day usually comes down to what they remember at the next appointment. MackRun records those hours instead.</p>
       </div>
-      <ol class="info-grid">
-        <li class="info-card">
-          <span class="info-card__step" aria-hidden="true">1</span>
-          <h3 class="info-card__title">Wear it</h3>
-          <p class="info-card__body">The patient straps the pod on just above the ankle. It knows when it's being worn and runs for days between charges.</p>
-        </li>
-        <li class="info-card">
-          <span class="info-card__step" aria-hidden="true">2</span>
-          <h3 class="info-card__title">It syncs on its own</h3>
-          <p class="info-card__body">Whenever the pod is near the patient's phone, the app collects the day's results and uploads them. No buttons to press.</p>
-        </li>
-        <li class="info-card">
-          <span class="info-card__step" aria-hidden="true">3</span>
-          <h3 class="info-card__title">Review and adjust</h3>
-          <p class="info-card__body">Your dashboard shows each patient's wear time, exercises and loading. Update their program, and it reaches their app.</p>
-        </li>
+      <div class="week" role="img" aria-label="56 blocks of three hours each make one week; one block is the clinic visit, the other 55 are at home.">
+        <div class="week__cells"><i class="week__cell"></i><i class="week__cell"></i><i class="week__cell"></i><i class="week__cell"></i><i class="week__cell"></i><i class="week__cell"></i><i class="week__cell"></i><i class="week__cell"></i><i class="week__cell"></i><i class="week__cell"></i><i class="week__cell"></i><i class="week__cell"></i><i class="week__cell"></i><i class="week__cell"></i><i class="week__cell"></i><i class="week__cell"></i><i class="week__cell"></i><i class="week__cell week__cell--clinic"></i><i class="week__cell"></i><i class="week__cell"></i><i class="week__cell"></i><i class="week__cell"></i><i class="week__cell"></i><i class="week__cell"></i><i class="week__cell"></i><i class="week__cell"></i><i class="week__cell"></i><i class="week__cell"></i><i class="week__cell"></i><i class="week__cell"></i><i class="week__cell"></i><i class="week__cell"></i><i class="week__cell"></i><i class="week__cell"></i><i class="week__cell"></i><i class="week__cell"></i><i class="week__cell"></i><i class="week__cell"></i><i class="week__cell"></i><i class="week__cell"></i><i class="week__cell"></i><i class="week__cell"></i><i class="week__cell"></i><i class="week__cell"></i><i class="week__cell"></i><i class="week__cell"></i><i class="week__cell"></i><i class="week__cell"></i><i class="week__cell"></i><i class="week__cell"></i><i class="week__cell"></i><i class="week__cell"></i><i class="week__cell"></i><i class="week__cell"></i><i class="week__cell"></i><i class="week__cell"></i></div>
+        <div class="week__legend">
+          <span><i style="background:var(--oxblood)"></i>In the clinic</span>
+          <span><i style="background:var(--steady)"></i>At home, recorded by MackRun</span>
+          <span>Each block is 3 hours</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--blush" id="how-it-works" aria-labelledby="how-title">
+    <div class="container">
+      <div class="head">
+        <h2 class="h2" id="how-title">How it works</h2>
+        <p class="lede">No extra work for the patient, and none for your front desk.</p>
+      </div>
+      <ol class="steps">
+        <li class="step"><h3 class="h3">Set the program</h3><p>Choose exercises with sets and reps, the days to do them, a daily impact-load range and any walk/run progression.</p></li>
+        <li class="step"><h3 class="h3">The patient wears the pod</h3><p>It sits above the ankle all day. The app guides exercise sessions and syncs the day’s activity whenever the phone is nearby.</p></li>
+        <li class="step"><h3 class="h3">Review and adjust</h3><p>Before the next visit, see what happened and change the program. Updates reach the patient’s app straight away.</p></li>
       </ol>
     </div>
   </section>
 
-  <!-- What it measures -->
-  <section class="section" id="measures" aria-labelledby="measures-title">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">What it measures</p>
-        <h2 class="h2" id="measures-title">Six signals, in plain daily numbers.</h2>
-        <p class="lede">Everything is summarized into plain daily numbers for you and your patient. Detailed recordings from exercise sessions are there when you want to look closer.</p>
+  <section class="band band--night" id="measures" aria-labelledby="dash-title">
+    <div class="container split split--wide-left">
+      <div class="panel" role="img" aria-label="Example clinic dashboard listing five patients with wear time, exercise days, load against plan and a status">
+        <div class="panel__bar"><strong>Patients this week</strong><span>Updated 7:40 am</span></div>
+        <table>
+          <thead><tr><th scope="col">Patient</th><th scope="col">Wear</th><th scope="col">Exercises</th><th scope="col">Load vs range</th><th scope="col">Status</th></tr></thead>
+          <tbody>
+            <tr><td>A. Kuntz</td><td><span class="bar"><i style="width:92%"></i></span>92%</td><td>4 of 4 days</td><td>Within</td><td><span class="chip chip--ok">On track</span></td></tr>
+            <tr><td>S. Vaid</td><td><span class="bar"><i style="width:64%"></i></span>64%</td><td>1 of 4 days</td><td>Below 3 days</td><td><span class="chip chip--watch">Watch</span></td></tr>
+            <tr><td>L. Klemm</td><td><span class="bar"><i style="width:88%"></i></span>88%</td><td>3 of 3 days</td><td>Within</td><td><span class="chip chip--ok">On track</span></td></tr>
+            <tr><td>C. Ortega</td><td><span class="bar"><i style="width:79%"></i></span>79%</td><td>3 of 3 days</td><td>41% above, Sat</td><td><span class="chip chip--review">Review</span></td></tr>
+            <tr><td>S. Kamble</td><td><span class="bar"><i style="width:82%"></i></span>82%</td><td>3 of 4 days</td><td>Within</td><td><span class="chip chip--ok">On track</span></td></tr>
+          </tbody>
+        </table>
+        <p class="panel__note">Example patients.</p>
       </div>
-      <ul class="info-grid">
-        <li class="info-card">
-          <span class="info-card__icon"><img src="../assets/img/icon-wear-time.svg" alt="" width="22" height="22"></span>
-          <h3 class="info-card__title">Wear time</h3>
-          <p class="info-card__body">Hours worn each day - detected through skin contact, temperature and movement. So, a day of "no activity" is never confused with a day the pod sat on the dresser.</p>
-        </li>
-        <li class="info-card">
-          <span class="info-card__icon"><img src="../assets/img/icon-exercise.svg" alt="" width="22" height="22"></span>
-          <h3 class="info-card__title">Exercise sessions</h3>
-          <p class="info-card__body">Sessions completed and repetitions counted for exercises such as heel raises, compared with what you prescribed.</p>
-        </li>
-        <li class="info-card">
-          <span class="info-card__icon"><img src="../assets/img/icon-walking.svg" alt="" width="22" height="22"></span>
-          <h3 class="info-card__title">Walking and activity</h3>
-          <p class="info-card__body">Steps, active minutes and walking patterns across the whole day, not just during exercises.</p>
-        </li>
-        <li class="info-card">
-          <span class="info-card__icon"><img src="../assets/img/icon-landing.svg" alt="" width="22" height="22"></span>
-          <h3 class="info-card__title">Landing impact</h3>
-          <p class="info-card__body">How hard each landing is as patients return to hopping and running, recorded in detail even on the hardest landings.</p>
-        </li>
-        <li class="info-card">
-          <span class="info-card__icon"><img src="../assets/img/icon-temperature.svg" alt="" width="22" height="22"></span>
-          <h3 class="info-card__title">Skin temperature</h3>
-          <p class="info-card__body">The daily temperature trend over the lower leg, compared with the patient's own baseline, so unusual changes stand out for you to review.</p>
-        </li>
-        <li class="info-card">
-          <span class="info-card__icon"><img src="../assets/img/icon-left-right.svg" alt="" width="22" height="22"></span>
-          <h3 class="info-card__title">Left and right</h3>
-          <p class="info-card__body">With a pod on each leg, see how the recovering side compares with the other, one of the clearest signals for return-to-activity decisions.</p>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- Dashboard -->
-  <section class="section section--blush" aria-labelledby="dash-title">
-    <div class="container dash">
-      <div class="dash-mock" role="img" aria-label="Example MackRun dashboard listing five patients with week, wear time, exercises completed and a needs-attention flag">
-        <div class="dash-mock__bar" aria-hidden="true">
-          <span></span><span></span><span></span>
-          <span class="dash-mock__url">MackRun dashboard</span>
-        </div>
-        <div class="dash-mock__body">
-          <div class="dash-mock__head">
-            <p class="dash-mock__title">Your patients this week</p>
-            <p class="dash-mock__updated">Updated this morning</p>
-          </div>
-          <div class="dash-mock__scroll">
-            <table class="dash-table">
-              <thead>
-                <tr><th>Patient</th><th>Week</th><th>Wear time</th><th>Exercises</th><th>Needs attention</th></tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td class="dash-table__name">A. Kuntz</td><td>6</td>
-                  <td><span class="meter"><span class="meter__track"><span class="meter__fill" style="width:92%"></span></span>92%</span></td>
-                  <td>14 of 14</td><td><span class="flag flag--ok">On track</span></td>
-                </tr>
-                <tr>
-                  <td class="dash-table__name">S. Vaid</td><td>11</td>
-                  <td><span class="meter"><span class="meter__track"><span class="meter__fill meter__fill--warn" style="width:64%"></span></span>64%</span></td>
-                  <td>6 of 10</td><td><span class="flag flag--warn">Missed exercises 2 days</span></td>
-                </tr>
-                <tr>
-                  <td class="dash-table__name">L. Klemm</td><td>3</td>
-                  <td><span class="meter"><span class="meter__track"><span class="meter__fill" style="width:88%"></span></span>88%</span></td>
-                  <td>12 of 12</td><td><span class="flag flag--ok">On track</span></td>
-                </tr>
-                <tr>
-                  <td class="dash-table__name">C. Kuntz</td><td>16</td>
-                  <td><span class="meter"><span class="meter__track"><span class="meter__fill" style="width:79%"></span></span>79%</span></td>
-                  <td>9 of 10</td><td><span class="flag flag--alert">Temperature above baseline</span></td>
-                </tr>
-                <tr>
-                  <td class="dash-table__name">S. Kamble</td><td>8</td>
-                  <td><span class="meter"><span class="meter__track"><span class="meter__fill" style="width:82%"></span></span>82%</span></td>
-                  <td>8 of 8</td><td><span class="flag flag--warn">Activity significantly above average increase</span></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-      <div>
-        <p class="eyebrow">The dashboard</p>
-        <h2 class="h2 dash__title" id="dash-title">Know who needs attention before they walk in</h2>
-        <ul class="checks dash__checks">
-          <li>Wear time and exercise completion for every patient, between every visit</li>
-          <li>Progress across weeks, measured rather than remembered</li>
-          <li>Flags for missed exercises, low wear time and unusual temperature</li>
-          <li>Session summaries ready for your notes</li>
-          <li>Program changes sent straight to the patient's app</li>
+      <div class="stack">
+        <h2 class="h2" id="dash-title">Know who needs a look before they walk in.</h2>
+        <p class="lede">Every patient on one screen, sorted so the ones outside their program come first, each with the reason in plain words.</p>
+        <ul class="ticks">
+          <li>Wear time and exercise days, between every visit</li>
+          <li>Daily impact load against the range you set</li>
+          <li>Exercise trends: reps, heel-rise height, hop timing, balance sway</li>
+          <li>Walk/run sessions with movement drift by minute</li>
+          <li>Program changes sent straight to the patient’s app</li>
         </ul>
-        <p class="caption dash__note">Patient examples are illustrative.</p>
       </div>
     </div>
   </section>
 
-  <!-- Clinic pilot -->
-  <section class="section" id="pilot" aria-labelledby="pilot-title">
+  <section class="band band--cream" aria-labelledby="signals-title">
     <div class="container">
-      <div class="pilot">
-        <div class="pilot__copy">
-          <p class="eyebrow pilot__eyebrow">Clinic pilot</p>
-          <h2 class="pilot__title" id="pilot-title">What a clinic pilot includes</h2>
-          <ol class="pilot__list">
-            <li><span class="pilot__num" aria-hidden="true"></span>Ankle pods for your Achilles patients</li>
-            <li><span class="pilot__num" aria-hidden="true"></span>A charging dock and a tablet set up with your dashboard</li>
-            <li><span class="pilot__num" aria-hidden="true"></span>Onboarding for your team, and regular check-ins with ours</li>
-          </ol>
-          <div class="btn-row pilot__actions">
-            <a class="btn btn--light" href="../contact/?role=clinic">Request a clinic pilot</a>
-          </div>
-        </div>
-        <div class="media pilot__media">
-          <img src="../assets/img/pods-front.jpg" alt="Three MackRun pods standing upright on a studio surface, seen from the front" width="1920" height="1080" loading="lazy">
-        </div>
+      <div class="head">
+        <h2 class="h2" id="signals-title">What the pod records</h2>
+        <p class="lede">Daily summaries for you and your patient, with every rep and every run there when you want the detail.</p>
+      </div>
+      <div class="measures">
+        <div class="measure-cell"><h3 class="h3">Wear time</h3><p class="measure-cell__unit">hours per day</p><p>From skin contact, temperature and movement, so an idle day is never confused with a day the pod was off.</p></div>
+        <div class="measure-cell"><h3 class="h3">Home exercises</h3><p class="measure-cell__unit">reps and sets vs program</p><p>Heel raises, hops, balance holds and squats, counted and measured rep by rep, including how each set held up.</p></div>
+        <div class="measure-cell"><h3 class="h3">Steps and activity</h3><p class="measure-cell__unit">steps, minutes by type</p><p>Walking, running and sport across the whole day.</p></div>
+        <div class="measure-cell"><h3 class="h3">Impact load</h3><p class="measure-cell__unit">load units per day</p><p>Every landing weighted by how hard it is, totalled per day and compared with the range you set.</p></div>
+        <div class="measure-cell"><h3 class="h3">Landing impact</h3><p class="measure-cell__unit">peak g per landing</p><p>Recorded in detail during hops and runs, including the hardest landings.</p></div>
+        <div class="measure-cell"><h3 class="h3">Skin temperature</h3><p class="measure-cell__unit">°C, daily trend</p><p>Confirms the pod is being worn and logs a daily trend alongside activity.</p></div>
       </div>
     </div>
   </section>
 
-  <!-- For patients / Privacy -->
-  <section class="section section--flush-top" aria-label="For patients, and privacy">
-    <div class="container panels">
-      <article class="panel">
-        <div class="media panel__media">
-          <img src="../assets/img/pod-ankle.jpg" alt="A MackRun pod worn on a strap just above the ankle" width="1920" height="1080" loading="lazy">
-        </div>
-        <div class="panel__body">
-          <p class="eyebrow">For patients</p>
-          <h3 class="panel__title">For patients: wear it and get on with your day</h3>
-          <p class="panel__text">The pod sits on a soft strap above the ankle, under a sock if you like. The app reminds you about exercises and charging, and shows your own progress week by week.</p>
-          <ul class="checks panel__checks">
-            <li>Comfortable for all-day wear</li>
-            <li>Syncs automatically when your phone is nearby</li>
-            <li>Your PT sees your progress without you having to keep a log</li>
-          </ul>
-        </div>
-      </article>
-      <article class="panel">
-        <div class="panel__body">
-          <p class="eyebrow">Privacy and security</p>
-          <h3 class="panel__title">Health data, handled with care</h3>
-          <p class="panel__text">We design MackRun so that patient data stays private at every step.</p>
-          <ul class="privacy-grid">
-            <li><img src="../assets/img/icon-serial.svg" alt="" width="22" height="22">The pod stores a serial number, never a name</li>
-            <li><img src="../assets/img/icon-lock.svg" alt="" width="22" height="22">Bluetooth connections are encrypted and paired to one phone</li>
-            <li><img src="../assets/img/icon-shield.svg" alt="" width="22" height="22">Pods only run software signed by MackRun</li>
-            <li><img src="../assets/img/icon-clinic.svg" alt="" width="22" height="22">Each clinic sees only its own patients</li>
-          </ul>
-          <p class="panel__foot">Daily summaries go from the pod to the patient's app and on to the clinic's dashboard. <a class="panel__link" href="../pod/#privacy">How data moves →</a></p>
-        </div>
-      </article>
+  <section class="band band--stage has-bg" aria-labelledby="patients-title">
+    <div class="bg-render bg-render--right" aria-hidden="true"><img src="../assets/img/pods-side.jpg" alt="" width="1920" height="1080" loading="lazy"></div>
+    <div class="container">
+      <div class="stack bg-copy">
+        <p class="audience__who">For patients</p>
+        <h2 class="h2" id="patients-title">Wear it and get on with your day.</h2>
+        <p class="lede">The pod sits on a soft strap above the ankle, under a sock if you like. The app shows today’s exercises, counts your reps, and keeps your physical therapist up to date without a logbook.</p>
+        <ul class="ticks">
+          <li>Comfortable for all-day wear</li>
+          <li>Guided exercise sessions with a live rep count</li>
+          <li>Syncs on its own when your phone is nearby</li>
+          <li>A short daily check-in your physical therapist can see</li>
+        </ul>
+      </div>
     </div>
   </section>
 
-  <!-- FAQ -->
-  <section class="section section--blush" id="faq" aria-labelledby="faq-title">
+  <section class="band band--night" aria-labelledby="pilot-title">
+    <div class="container split">
+      <div class="stack">
+        <h2 class="h2" id="pilot-title">What a clinic pilot includes</h2>
+        <dl class="readout readout--single">
+          <div class="readout__row"><dt>Hardware</dt><dd><strong>Pods for your patients</strong><span>Plus a charging dock for the clinic</span></dd></div>
+          <div class="readout__row"><dt>Software</dt><dd><strong>Clinic dashboard and patient app</strong><span>Set up on a tablet for your team</span></dd></div>
+          <div class="readout__row"><dt>Support</dt><dd><strong>Onboarding and regular check-ins</strong><span>We hear what works and what doesn’t</span></dd></div>
+        </dl>
+        <div class="actions"><a class="btn btn--primary" href="../contact/?role=clinic">Request a clinic pilot</a></div>
+      </div>
+      <div class="stack">
+        <h3 class="h3">Data, handled with care</h3>
+        <ul class="privacy-list" style="margin-top:0">
+          <li>The pod stores a serial number, never a name</li>
+          <li>Bluetooth connections are encrypted and paired to one phone</li>
+          <li>Pods only run software signed by MackRun</li>
+          <li>Each clinic sees only its own patients</li>
+        </ul>
+        <p><a class="link" href="../pod/#privacy">How data moves</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--blush" id="faq" aria-labelledby="faq-title">
     <div class="container faq">
-      <div>
-        <p class="eyebrow">Questions</p>
-        <h2 class="h2 faq__title" id="faq-title">Questions from clinics</h2>
+      <div class="stack">
+        <h2 class="h2" id="faq-title">Questions from clinics</h2>
+        <p class="muted">Something else? <a class="link" href="../contact/?role=clinic">Ask us directly.</a></p>
       </div>
       <div class="faq__list" data-accordion data-open-desktop>
         <details class="faq__item" open>
           <summary>Is MackRun a medical device?</summary>
-          <p class="faq__a">MackRun has not been cleared by the FDA yet to be considered a medical device. It isn't intended to diagnose or treat any condition, but to provide clinicians with data-backed information to support their own judgment.</p>
+          <p class="faq__a">No. MackRun is a movement and activity tracking product. It is not intended to diagnose, treat, cure or prevent any disease. It gives clinicians measured information to use alongside their own judgment.</p>
         </details>
         <details class="faq__item">
           <summary>Who is it for right now?</summary>
-          <p class="faq__a">Physical therapy clinics treating Achilles injuries and tendinopathy, and their patients during rehab. In addition, MackRun is available for sports teams looking to track Achilles health for their players.</p>
+          <p class="faq__a">Physical therapy clinics that want to see what happens between visits, and the patients they work with. We also work with athletes and coaches; see <a class="link" href="../athletes-coaches/">Athletes &amp; Coaches</a>.</p>
         </details>
         <details class="faq__item">
           <summary>How long does the battery last?</summary>
-          <p class="faq__a">MackRun has been designed for several days of everyday wear per charge. At full charge, capacity is ~56 hours, and both the pod and the app warn patients before the battery runs low.</p>
+          <p class="faq__a">About 56 hours at full charge, which is several days of everyday wear. The pod and the app both warn before the battery runs low.</p>
         </details>
         <details class="faq__item">
           <summary>What does the patient need to do?</summary>
-          <p class="faq__a">Wear the pod, keep their phone nearby every now and then, and charge it every couple of days. Syncing, exercise tracking, and data acquisition happen on its own.</p>
+          <p class="faq__a">Wear the pod, open the app now and then, and charge it every couple of days. Syncing and exercise counting happen on their own.</p>
         </details>
         <details class="faq__item">
           <summary>What happens to the data?</summary>
-          <p class="faq__a">Daily summaries go from the pod to the patient's app and on to the clinic's dashboard. In-depth and detailed session recordings are collected when the pod is docked at the clinic. Data is only shared with the patient's own clinic.</p>
+          <p class="faq__a">Daily summaries go from the pod to the patient’s app and on to your clinic’s dashboard. Detailed session recordings are collected when the pod is docked at the clinic. Data is shared only with the patient’s own clinic.</p>
         </details>
         <details class="faq__item">
           <summary>What does a pilot involve?</summary>
-          <p class="faq__a">Pods for your patients, a charging dock and a tablet for your clinic, onboarding with our team, and regular check-ins to hear what's working and what isn't.</p>
+          <p class="faq__a">Pods for your patients, a charging dock and a tablet for your clinic, onboarding with our team, and regular check-ins.</p>
         </details>
       </div>
     </div>
   </section>
-
-  <!-- CTA -->
-  <section class="section">
+  <section class="band band--cream band--tight">
     <div class="container">
-      <div class="cta-band">
+      <div class="cta">
+        <div class="cta__bg" aria-hidden="true"><img src="../assets/img/pod-background.jpg" alt="" width="1920" height="1080" loading="lazy"></div>
         <div>
-          <h2 class="cta-band__title">Request a clinic pilot</h2>
-          <p class="cta-band__body">Tell us about your clinic, your team or your research, and we'll follow up to talk through a pilot.</p>
+          <h2 class="h2">Request a clinic pilot.</h2>
+          <p>Tell us about your clinic and the patients you’d start with, and we’ll follow up to plan the pilot.</p>
         </div>
-        <a class="btn btn--light" href="../contact/?role=clinic">Get in touch</a>
+        <div class="actions">
+          <a class="btn btn--light" href="../contact/?role=clinic">Get in touch</a>
+          
+        </div>
       </div>
     </div>
   </section>
-
 </main>
 
 <footer class="site-footer">
   <div class="container">
     <div class="site-footer__top">
       <div>
-        <a class="brand brand--light" href="../" aria-label="MackRun home">
-          <img src="../assets/img/logo-light.svg" alt="" width="30" height="30">
+        <a class="brand" href="../" aria-label="MackRun home">
+          <img src="../assets/img/logo-light.svg" alt="" width="28" height="28">
           <span>MackRun</span>
         </a>
-        <p class="site-footer__tagline">Achilles rehab you can see between visits.</p>
+        <p class="site-footer__tagline">Lower-leg movement and activity, measured at the shin.</p>
       </div>
-      <div class="site-footer__cols d-only">
+      <div class="site-footer__cols">
         <div class="site-footer__col">
-          <h2>For clinics</h2>
-          <a href="../clinics/#how-it-works">How it works</a>
-          <a href="../clinics/#measures">What it measures</a>
-          <a href="../contact/?role=clinic">Request a pilot</a>
+          <h2>Product</h2>
+          <a href="../clinics/">Clinics &amp; Patients</a>
+          <a href="../athletes-coaches/">Athletes &amp; Coaches</a>
+          <a href="../pod/">The Pod</a>
+        </div>
+        <div class="site-footer__col">
+          <h2>Details</h2>
+          <a href="../pod/#specs">Specifications</a>
+          <a href="../pod/#privacy">Privacy and data</a>
           <a href="../clinics/#faq">Questions</a>
         </div>
         <div class="site-footer__col">
-          <h2>For athletes</h2>
-          <a href="../athletes/#movement">The movement</a>
-          <a href="../athletes/#drift">Movement Drift</a>
-          <a href="../athletes/#faq">Questions</a>
-        </div>
-        <div class="site-footer__col">
-          <h2>MackRun</h2>
-          <a href="../pod/">The pod</a>
-          <a href="../pod/#privacy">Privacy</a>
+          <h2>Company</h2>
           <a href="../contact/">Contact</a>
           <a href="mailto:mayur.srinivas@mackrun.tech">mayur.srinivas@mackrun.tech</a>
-        </div>
-      </div>
-      <div class="site-footer__cols m-only">
-        <div class="site-footer__col">
-          <h2>Product</h2>
-          <a href="../clinics/">For clinics</a>
-          <a href="../athletes/">For patients &amp; athletes</a>
-          <a href="../pod/">The pod</a>
-        </div>
-        <div class="site-footer__col">
-          <h2>Company</h2>
-          <a href="../pod/#privacy">Privacy</a>
-          <a href="../contact/">Contact</a>
         </div>
       </div>
     </div>
     <div class="site-footer__bottom">
       <p>© 2026 MackRun</p>
-      <p class="site-footer__legal">MackRun is in development and has not been cleared by the FDA. It is not intended to diagnose, treat, cure or prevent any disease. Patient examples on this page are illustrative.</p>
+      <p class="site-footer__legal">MackRun is a movement and activity tracking product in development. It is not a medical device and is not intended to diagnose, treat, cure or prevent any disease. Patient examples on this page are illustrative.</p>
     </div>
   </div>
 </footer>
-
-<script src="../assets/js/site.js"></script>
+<script src="../assets/js/site.js" defer></script>
 </body>
 </html>

@@ -3,11 +3,12 @@
   var form = document.getElementById('contact-form');
   if (!form) return;
 
-  // Query-string values used across the site, mapped to the 7 role options
+  // Query-string values used across the site, mapped to the 8 role options
   var ROLE_ALIASES = {
     clinic: 'clinic', clinics: 'clinic', pt: 'clinic', therapist: 'clinic', physio: 'clinic',
     patient: 'patient', patients: 'patient',
     athlete: 'athlete', athletes: 'athlete', runner: 'athlete', runners: 'athlete',
+    coach: 'coach', coaches: 'coach',
     team: 'team', teams: 'team', league: 'team',
     research: 'research', researcher: 'research',
     investor: 'investor', investors: 'investor',

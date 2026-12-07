@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The pod | MackRun</title>
-<meta name="description" content="A small pod worn on the lower shin, just above the ankle. Battery, charging, wear detection, syncing, and how patient data stays private at every step.">
-<meta name="theme-color" content="#FBF8F7">
-<link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>The MackRun Pod | Small enough to forget</title>
+<meta name="description" content="Turn the MackRun pod in 3D, then see its specifications: battery, charging, sensing, wear detection, connection and how data moves.">
+<meta name="theme-color" content="#1C1618">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/img/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/site.css">
-<link rel="stylesheet" href="../assets/css/pod.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -19,217 +19,212 @@
 <header class="site-header">
   <div class="container site-header__bar">
     <a class="brand" href="../" aria-label="MackRun home">
-      <img src="../assets/img/logo.svg" alt="" width="30" height="30">
+      <img src="../assets/img/logo-light.svg" alt="" width="28" height="28">
       <span>MackRun</span>
     </a>
     <nav class="nav" aria-label="Main">
-      <a href="../clinics/">For clinics</a>
-      <a href="../athletes/">For patients &amp; athletes</a>
-      <a href="../pod/" aria-current="page">The pod</a>
+      <a href="../clinics/">Clinics & Patients</a>
+      <a href="../athletes-coaches/">Athletes & Coaches</a>
+      <a href="../pod/" aria-current="page">The Pod</a>
       <a href="../contact/">Contact</a>
     </nav>
-    <a class="btn btn--dark btn--sm" href="../contact/?role=clinic">Request a pilot</a>
+    <a class="btn btn--primary btn--sm" href="../contact/">Request a pilot</a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
       <span class="menu-toggle__bar"></span><span class="menu-toggle__bar"></span><span class="menu-toggle__bar"></span>
     </button>
   </div>
   <div class="mobile-menu container" id="mobile-menu">
     <nav class="mobile-menu__list" aria-label="Main">
-      <a href="../clinics/">For clinics <span aria-hidden="true">→</span></a>
-      <a href="../athletes/">For patients &amp; athletes <span aria-hidden="true">→</span></a>
-      <a href="../pod/" aria-current="page">The pod <span aria-hidden="true">→</span></a>
-      <a href="../contact/">Contact <span aria-hidden="true">→</span></a>
+      <a href="../clinics/">Clinics & Patients</a>
+      <a href="../athletes-coaches/">Athletes & Coaches</a>
+      <a href="../pod/" aria-current="page">The Pod</a>
+      <a href="../contact/">Contact</a>
     </nav>
     <div class="mobile-menu__actions">
-      <a class="btn btn--oxblood" href="../contact/?role=clinic">Request a clinic pilot</a>
-      <a class="btn btn--outline" href="../contact/?role=athlete">Get involved as an athlete</a>
+      <a class="btn btn--primary" href="../contact/?role=clinic">Request a clinic pilot</a>
+      <a class="btn btn--line" href="../contact/?role=coach">Talk to us about your team</a>
     </div>
   </div>
 </header>
 
 <main id="main">
 
-  <!-- Hero: product stage -->
-  <section class="stage" aria-labelledby="pod-hero-title">
-    <div class="container stage__intro">
-      <p class="eyebrow">The pod</p>
-      <h1 class="h1 h1--display" id="pod-hero-title">Small enough to forget.<br class="d-only"> Built for every day.</h1>
-      <p class="lede">A small pod worn on the lower shin, just above the ankle. It sits on a soft strap, under a sock if you like, and uses inertial sensing to capture movement.</p>
-    </div>
-    <figure class="stage__product stage__product--fill">
-      <!-- Trial: PodBackground render. To revert, swap back to pods-front.jpg and drop stage__product--fill -->
-      <img src="../assets/img/pod-background.jpg" alt="Rows of MackRun pods in several colours arranged across a studio surface" width="1920" height="1080" fetchpriority="high">
-    </figure>
-  </section>
-
-  <!-- Design gallery -->
-  <section class="section" aria-labelledby="design-title">
+  <section class="band band--stage has-bg" aria-labelledby="hero-title" style="padding:clamp(120px,16vw,220px) 0">
+    <div class="bg-render bg-render--full" aria-hidden="true"><img src="../assets/img/pod-background.jpg" alt="" width="1920" height="1080" fetchpriority="high"></div>
     <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">Design</p>
-        <h2 class="h2" id="design-title">Shaped for the lower leg.</h2>
-      </div>
-      <div class="pod-gallery">
-        <figure>
-          <div class="media pod-gallery__media">
-            <img src="../assets/img/pods-side.jpg" alt="Three MackRun pods from the side, showing the curved base and strap slots" width="1920" height="1080" loading="lazy">
-          </div>
-          <figcaption class="pod-gallery__caption"><strong>A curved base.</strong> The strap threads through slots on each side, so the pod sits against the shin.</figcaption>
-        </figure>
-        <figure>
-          <div class="media pod-gallery__media pod-gallery__media--quarter">
-            <img src="../assets/img/pod-quarter.jpg" alt="An oxblood MackRun pod lying next to a US quarter for scale" width="1920" height="1080" loading="lazy">
-          </div>
-          <figcaption class="pod-gallery__caption"><strong>Compact.</strong> Shown next to a US quarter for scale.</figcaption>
-        </figure>
+      <div class="hero__copy">
+        <p class="audience__who">The Pod</p>
+        <h1 class="h1" id="hero-title">Small enough to forget. Built for every day.</h1>
+        <p class="lede">A pod worn on the lower shin, just above the ankle. It sits on a soft strap, under a sock if you like, and senses every step and landing.</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="#explore">Turn it in 3D</a>
+          <a class="btn btn--line" href="#specs">Specifications</a>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Specifications -->
-  <section class="section section--blush" aria-labelledby="specs-title">
+  <section class="band band--night" id="explore" aria-labelledby="explore-title">
     <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">Specifications</p>
-        <h2 class="h2" id="specs-title">What's inside, in plain terms.</h2>
+      <div class="head head--row">
+        <h2 class="h2" id="explore-title">Turn it over.</h2>
+        <p class="lede">Drag to turn the pod any way you like, or pick a feature to bring it round.</p>
       </div>
-      <ul class="pod-specs">
-        <li class="pod-spec">
-          <p class="pod-spec__value">~56 h</p>
-          <h3 class="pod-spec__title">Battery at full charge</h3>
-          <p class="pod-spec__body">Designed for several days of everyday wear per charge. Both the pod and the app warn before the battery runs low.</p>
-        </li>
-        <li class="pod-spec">
-          <p class="pod-spec__value">Every couple of days</p>
-          <h3 class="pod-spec__title">Charging</h3>
-          <p class="pod-spec__body">Patients charge it every couple of days. Clinics get a charging dock.</p>
-        </li>
-        <li class="pod-spec">
-          <p class="pod-spec__value">Automatic</p>
-          <h3 class="pod-spec__title">Wear detection</h3>
-          <p class="pod-spec__body">Knows when it's being worn through skin contact, temperature and movement.</p>
-        </li>
-        <li class="pod-spec">
-          <p class="pod-spec__value">Inertial</p>
-          <h3 class="pod-spec__title">Sensing</h3>
-          <p class="pod-spec__body">Captures lower-leg movement: exercises, walking, landing impact and movement patterns.</p>
-        </li>
-        <li class="pod-spec">
-          <p class="pod-spec__value">Bluetooth</p>
-          <h3 class="pod-spec__title">Syncing</h3>
-          <p class="pod-spec__body">Encrypted and paired to one phone. Syncs on its own when the phone is nearby.</p>
-        </li>
-        <li class="pod-spec">
-          <p class="pod-spec__value">One per leg</p>
-          <h3 class="pod-spec__title">Left and right</h3>
-          <p class="pod-spec__body">With a pod on each leg, compare the recovering side with the other.</p>
-        </li>
+      <div class="explore">
+        <div class="explore__stage">
+          <model-viewer id="pod-3d" loading="eager" src="../assets/models/mackrun-pod.glb" poster="../assets/img/pod-3d-poster.webp"
+            alt="3D model of the MackRun pod. Drag to turn it."
+            camera-controls disable-zoom touch-action="pan-y" interaction-prompt="none"
+            camera-orbit="35deg 64deg auto" min-camera-orbit="auto 8deg auto" max-camera-orbit="auto 172deg auto"
+            environment-image="neutral" exposure="1.15" shadow-intensity="0.8" shadow-softness="1" interpolation-decay="110"
+            ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed">
+            <button class="hotspot" data-visibility-attribute="visible" slot="hotspot-base" data-feature="base" data-position="0 -0.0048 0" data-normal="0 -1 0" aria-label="Curved base"><span class="hotspot__label">Curved base</span></button>
+            <button class="hotspot" data-visibility-attribute="visible" slot="hotspot-slots" data-feature="slots" data-position="0.0124 -0.0033 0" data-normal="0.55 0.83 0" aria-label="Strap slot"><span class="hotspot__label">Strap slot</span></button>
+            <button class="hotspot" data-visibility-attribute="visible" slot="hotspot-profile" data-feature="profile" data-position="0.0107 0.0045 0" data-normal="1 0 0" aria-label="Low profile"><span class="hotspot__label">14 mm off the shin</span></button>
+            <button class="hotspot hotspot--left" data-visibility-attribute="visible" slot="hotspot-port" data-feature="port" data-position="0.0045 0.0054 -0.0157" data-normal="0 0 -1" aria-label="Charging port"><span class="hotspot__label">Charging port</span></button>
+            <button class="btn btn--line explore__ar" slot="ar-button" type="button">See it at real size</button>
+            <div class="explore__progress" slot="progress-bar"><span></span></div>
+          </model-viewer>
+          <div class="explore__readout">
+            <span>Turn <b data-readout="turn">035°</b></span>
+            <span>Tilt <b data-readout="tilt">64°</b></span>
+            <span class="explore__hint">Drag to turn</span>
+          </div>
+        </div>
+        <div class="features" aria-label="Pod features">
+          <button class="feature" type="button" data-feature-button="whole" aria-pressed="true">
+            <span class="feature__name">The whole pod</span>
+            <span class="feature__text">A compact body on two curved wings. It turns slowly on its own until you take over.</span>
+          </button>
+          <button class="feature" type="button" data-feature-button="base" aria-pressed="false">
+            <span class="feature__name">Curved base</span>
+            <span class="feature__text">The underside follows the curve of the lower shin, so the pod sits flat and stays put.</span>
+          </button>
+          <button class="feature" type="button" data-feature-button="slots" aria-pressed="false">
+            <span class="feature__name">Strap slots</span>
+            <span class="feature__text">A slot in each wing takes the soft strap, which wraps the leg and fits under a sock.</span>
+          </button>
+          <button class="feature" type="button" data-feature-button="profile" aria-pressed="false">
+            <span class="feature__name">Low profile</span>
+            <span class="feature__text">About 14&nbsp;mm off the shin at its centre, and about 36&nbsp;×&nbsp;31&nbsp;×&nbsp;18&nbsp;mm overall with the wings.</span>
+          </button>
+          <button class="feature" type="button" data-feature-button="port" aria-pressed="false">
+            <span class="feature__name">Charging port</span>
+            <span class="feature__text">The port at one end connects to the MackRun charging dock. A full charge lasts about 56 hours.</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--cream" aria-labelledby="design-title">
+    <div class="container">
+      <div class="head"><h2 class="h2" id="design-title">Shaped for the lower leg.</h2></div>
+      <div class="split" style="align-items:start">
+        <figure style="margin:0">
+          <div class="media"><img src="../assets/img/pods-side.jpg" alt="Three MackRun pods from the side, showing the curved base and strap slots" width="1920" height="1080" loading="lazy"></div>
+          <figcaption class="caption"><strong>A curved base.</strong> The strap threads through slots on each side, so the pod sits flat against the shin.</figcaption>
+        </figure>
+        <figure style="margin:0">
+          <div class="media"><img src="../assets/img/pod-quarter.jpg" alt="An oxblood MackRun pod lying next to a US quarter for scale" width="1920" height="1080" loading="lazy"></div>
+          <figcaption class="caption"><strong>Compact.</strong> Shown next to a US quarter for scale.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--night" id="specs" aria-labelledby="specs-title">
+    <div class="container">
+      <div class="head"><h2 class="h2" id="specs-title">Specifications</h2></div>
+      <dl class="readout">
+        <div class="readout__row"><dt>Battery</dt><dd><strong>~56 hours at full charge</strong><span>Several days of everyday wear. The pod and the app warn before it runs low.</span></dd></div>
+        <div class="readout__row"><dt>Charging</dt><dd><strong>Every couple of days</strong><span>On the MackRun charging dock</span></dd></div>
+        <div class="readout__row"><dt>Motion sensing</dt><dd><strong>Inertial</strong><span>Steps, landings, exercise reps and stride patterns</span></dd></div>
+        <div class="readout__row"><dt>Wear detection</dt><dd><strong>Automatic</strong><span>Skin contact, temperature and movement</span></dd></div>
+        <div class="readout__row"><dt>Connection</dt><dd><strong>Bluetooth, encrypted</strong><span>Paired to one phone; syncs on its own when nearby</span></dd></div>
+        <div class="readout__row"><dt>Placement</dt><dd><strong>Lower shin, above the ankle</strong><span>On a soft strap, under a sock if you like</span></dd></div>
+        <div class="readout__row"><dt>Configurations</dt><dd><strong>One pod, or one per leg</strong><span>Two pods add left–right comparison</span></dd></div>
+        <div class="readout__row"><dt>Identity</dt><dd><strong>Serial number only</strong><span>No names stored on the pod</span></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="band band--stage" id="privacy" aria-labelledby="privacy-title">
+    <div class="container">
+      <div class="head">
+        <h2 class="h2" id="privacy-title">How data moves</h2>
+        <p class="lede">Designed so personal data stays private at every step.</p>
+      </div>
+      <div class="flow">
+        <div class="flow__node"><h3 class="h3">The pod</h3><p>Stores a serial number, never a name. Only runs software signed by MackRun.</p></div>
+        <span class="flow__arrow" aria-hidden="true"></span>
+        <div class="flow__node"><h3 class="h3">The app</h3><p>Paired to one phone over encrypted Bluetooth. Daily summaries arrive automatically.</p></div>
+        <span class="flow__arrow" aria-hidden="true"></span>
+        <div class="flow__node"><h3 class="h3">Clinic or coach</h3><p>Shared only with the person’s own clinic or team. Each sees only its own people.</p></div>
+      </div>
+      <ul class="privacy-list">
+        <li>Detailed clinic session recordings are collected when the pod is docked at the clinic.</li>
+        <li>Pods only accept software signed by MackRun.</li>
       </ul>
     </div>
   </section>
 
-  <!-- Privacy: how data moves -->
-  <section class="section section--plum pod-privacy" id="privacy" aria-labelledby="privacy-title">
+  <section class="band band--cream band--tight">
     <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">Privacy and security</p>
-        <h2 class="h2" id="privacy-title">How data moves</h2>
-        <p class="lede">We design MackRun so that patient data stays private at every step.</p>
-      </div>
-      <ol class="pod-flow">
-        <li class="pod-flow__step">
-          <img class="pod-flow__icon" src="../assets/img/icon-pod.svg" alt="" width="28" height="28">
-          <h3 class="pod-flow__title">The pod</h3>
-          <p class="pod-flow__body">Stores a serial number, never a name. Only runs software signed by MackRun.</p>
-        </li>
-        <li class="pod-flow__arrow" aria-hidden="true"><img src="../assets/img/icon-arrow-right.svg" alt="" width="28" height="28"></li>
-        <li class="pod-flow__step">
-          <img class="pod-flow__icon" src="../assets/img/icon-phone.svg" alt="" width="28" height="28">
-          <h3 class="pod-flow__title">Patient's app</h3>
-          <p class="pod-flow__body">Paired to one phone over encrypted Bluetooth. Daily summaries arrive automatically.</p>
-        </li>
-        <li class="pod-flow__arrow" aria-hidden="true"><img src="../assets/img/icon-arrow-right.svg" alt="" width="28" height="28"></li>
-        <li class="pod-flow__step">
-          <img class="pod-flow__icon" src="../assets/img/icon-dashboard.svg" alt="" width="28" height="28">
-          <h3 class="pod-flow__title">Clinic dashboard</h3>
-          <p class="pod-flow__body">Data is only shared with the patient's own clinic. Each clinic sees only its own patients.</p>
-        </li>
-      </ol>
-      <p class="pod-flow__note">
-        <img src="../assets/img/icon-dock.svg" alt="" width="28" height="28">
-        <span>In-depth and detailed session recordings are collected when the pod is docked at the clinic.</span>
-      </p>
-    </div>
-  </section>
-
-  <!-- CTA -->
-  <section class="section">
-    <div class="container">
-      <div class="cta-band">
+      <div class="cta">
+        <div class="cta__bg" aria-hidden="true"><img src="../assets/img/pod-background.jpg" alt="" width="1920" height="1080" loading="lazy"></div>
         <div>
-          <h2 class="cta-band__title">See it in your clinic.</h2>
-          <p class="cta-band__body">Pods for your patients, a charging dock and a tablet for your clinic, onboarding with our team, and regular check-ins.</p>
+          <h2 class="h2">See it in action.</h2>
+          <p>Pods, a charging dock and the apps, set up for your clinic or your team, with onboarding and regular check-ins.</p>
         </div>
-        <a class="btn btn--light" href="../contact/?role=clinic">Request a clinic pilot</a>
+        <div class="actions">
+          <a class="btn btn--light" href="../contact/">Request a pilot</a>
+          
+        </div>
       </div>
     </div>
   </section>
-
 </main>
 
 <footer class="site-footer">
   <div class="container">
     <div class="site-footer__top">
       <div>
-        <a class="brand brand--light" href="../" aria-label="MackRun home">
-          <img src="../assets/img/logo-light.svg" alt="" width="30" height="30">
+        <a class="brand" href="../" aria-label="MackRun home">
+          <img src="../assets/img/logo-light.svg" alt="" width="28" height="28">
           <span>MackRun</span>
         </a>
-        <p class="site-footer__tagline">Achilles rehab you can see between visits.</p>
+        <p class="site-footer__tagline">Lower-leg movement and activity, measured at the shin.</p>
       </div>
-      <div class="site-footer__cols d-only">
+      <div class="site-footer__cols">
         <div class="site-footer__col">
-          <h2>For clinics</h2>
-          <a href="../clinics/#how-it-works">How it works</a>
-          <a href="../clinics/#measures">What it measures</a>
-          <a href="../contact/?role=clinic">Request a pilot</a>
+          <h2>Product</h2>
+          <a href="../clinics/">Clinics &amp; Patients</a>
+          <a href="../athletes-coaches/">Athletes &amp; Coaches</a>
+          <a href="../pod/">The Pod</a>
+        </div>
+        <div class="site-footer__col">
+          <h2>Details</h2>
+          <a href="../pod/#specs">Specifications</a>
+          <a href="../pod/#privacy">Privacy and data</a>
           <a href="../clinics/#faq">Questions</a>
         </div>
         <div class="site-footer__col">
-          <h2>For athletes</h2>
-          <a href="../athletes/#movement">The movement</a>
-          <a href="../athletes/#drift">Movement Drift</a>
-          <a href="../athletes/#faq">Questions</a>
-        </div>
-        <div class="site-footer__col">
-          <h2>MackRun</h2>
-          <a href="../pod/" aria-current="page">The pod</a>
-          <a href="#privacy">Privacy</a>
+          <h2>Company</h2>
           <a href="../contact/">Contact</a>
           <a href="mailto:mayur.srinivas@mackrun.tech">mayur.srinivas@mackrun.tech</a>
-        </div>
-      </div>
-      <div class="site-footer__cols m-only">
-        <div class="site-footer__col">
-          <h2>Product</h2>
-          <a href="../clinics/">For clinics</a>
-          <a href="../athletes/">For patients &amp; athletes</a>
-          <a href="../pod/" aria-current="page">The pod</a>
-        </div>
-        <div class="site-footer__col">
-          <h2>Company</h2>
-          <a href="#privacy">Privacy</a>
-          <a href="../contact/">Contact</a>
         </div>
       </div>
     </div>
     <div class="site-footer__bottom">
       <p>© 2026 MackRun</p>
-      <p class="site-footer__legal">MackRun is in development and has not been cleared by the FDA. It is not intended to diagnose, treat, cure or prevent any disease. Patient examples on this page are illustrative.</p>
+      <p class="site-footer__legal">MackRun is a movement and activity tracking product in development. It is not a medical device and is not intended to diagnose, treat, cure or prevent any disease. </p>
     </div>
   </div>
 </footer>
-
-<script src="../assets/js/site.js"></script>
+<script src="../assets/js/site.js" defer></script>
+<script>self.ModelViewerElement = self.ModelViewerElement || {}; self.ModelViewerElement.dracoDecoderLocation = new URL('../assets/js/vendor/draco/', document.baseURI).href;</script>
+<script type="module" src="../assets/js/vendor/model-viewer.min.js"></script>
+<script src="../assets/js/pod-viewer.js" defer></script>
 </body>
 </html>

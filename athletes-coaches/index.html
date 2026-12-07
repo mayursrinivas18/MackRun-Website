@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MackRun for Athletes & Coaches | Know each runner’s normal</title>
+<meta name="description" content="A pod above the ankle learns each runner’s normal, then shows where in a run the stride changed, how consistent it stayed, and how weekly miles compare.">
+<meta name="theme-color" content="#1C1618">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/img/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container site-header__bar">
+    <a class="brand" href="../" aria-label="MackRun home">
+      <img src="../assets/img/logo-light.svg" alt="" width="28" height="28">
+      <span>MackRun</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="../clinics/">Clinics & Patients</a>
+      <a href="../athletes-coaches/" aria-current="page">Athletes & Coaches</a>
+      <a href="../pod/">The Pod</a>
+      <a href="../contact/">Contact</a>
+    </nav>
+    <a class="btn btn--primary btn--sm" href="../contact/">Request a pilot</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+      <span class="menu-toggle__bar"></span><span class="menu-toggle__bar"></span><span class="menu-toggle__bar"></span>
+    </button>
+  </div>
+  <div class="mobile-menu container" id="mobile-menu">
+    <nav class="mobile-menu__list" aria-label="Main">
+      <a href="../clinics/">Clinics & Patients</a>
+      <a href="../athletes-coaches/" aria-current="page">Athletes & Coaches</a>
+      <a href="../pod/">The Pod</a>
+      <a href="../contact/">Contact</a>
+    </nav>
+    <div class="mobile-menu__actions">
+      <a class="btn btn--primary" href="../contact/?role=clinic">Request a clinic pilot</a>
+      <a class="btn btn--line" href="../contact/?role=coach">Talk to us about your team</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="band band--stage has-bg" aria-labelledby="hero-title">
+    <div class="bg-render bg-render--right" aria-hidden="true"><img src="../assets/img/pods-side.jpg" alt="" width="1920" height="1080" fetchpriority="high"></div>
+    <div class="container">
+      <div class="hero__copy">
+        <p class="audience__who">Athletes &amp; Coaches</p>
+        <h1 class="h1" id="hero-title">Your watch logs the run. MackRun logs how you ran it.</h1>
+        <p class="lede">A pod above the ankle learns each runner’s normal for every kind of run, then shows where in a run the stride changed, how consistent it stayed, and how this week’s miles compare with the last four.</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="../contact/?role=coach">Talk to us about your team</a>
+          <a class="btn btn--line" href="#drift">See a run</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--cream" aria-labelledby="layer-title">
+    <div class="container split split--wide-right">
+      <div class="stack">
+        <h2 class="h2" id="layer-title">Pace describes the workout. Movement describes the runner.</h2>
+        <p class="lede">Keep your watch. MackRun adds the measurements it can’t take from the wrist.</p>
+      </div>
+      <table class="compare">
+        <thead><tr><th scope="col"><span class="sr-only">Question</span></th><th scope="col">Your watch</th><th scope="col">MackRun</th></tr></thead>
+        <tbody>
+          <tr><td>The run</td><td>Distance, pace, splits</td><td>Cadence, ground contact, impact per landing</td></tr>
+          <tr><td>Within the run</td><td>Heart rate</td><td>Where movement changed, and by how much</td></tr>
+          <tr><td>Across runs</td><td>Weekly mileage</td><td>A personal baseline for each kind of run</td></tr>
+          <tr><td>Across the week</td><td>Training load estimates</td><td>Miles against your last four weeks, flagged when they jump or drop</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="band band--blush" id="drift" aria-labelledby="drift-title">
+    <div class="container">
+      <div class="head head--row">
+        <h2 class="h2" id="drift-title">A 7-mile tempo, mile by mile.</h2>
+        <p class="lede">Each block is a mile, shaded by how far the stride moved from its own first minutes. This runner held form to mile 4.6, then ground contact rose 10%. Their usual is mile 6.9.</p>
+      </div>
+      <div class="strip" role="img" aria-label="Mile-by-mile strip of a 7.3 mile tempo: miles 1 to 4 steady, mile 5 small change, miles 6 to 7 clear change, drift starting at mile 4.6.">
+        <div class="strip__row"><i class="strip__seg"></i><i class="strip__seg"></i><i class="strip__seg"></i><i class="strip__seg"></i><i class="strip__seg strip__seg--small"></i><i class="strip__seg strip__seg--clear"></i><i class="strip__seg strip__seg--clear"></i><i class="strip__seg strip__seg--clear" style="flex-grow:0.3"></i><span class="strip__marker" style="left:63.0%"></span></div>
+        <div class="strip__labels"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span style="flex-grow:0.3">+0.3</span></div>
+        <div class="legend" style="margin-top:8px">
+          <span><i style="background:var(--steady)"></i>Steady</span>
+          <span><i style="background:var(--small)"></i>Small change</span>
+          <span><i style="background:var(--clear)"></i>Clear change</span>
+          <span><i style="background:var(--oxblood);width:2px;border-radius:0"></i>Drift started, mile 4.6</span>
+        </div>
+      </div>
+      <dl class="readout" style="margin-top:48px">
+        <div class="readout__row"><dt>Drift started</dt><dd><strong>Mile 4.6</strong><span>Usually mile 6.9 on this runner’s tempos</span></dd></div>
+        <div class="readout__row"><dt>Consistency</dt><dd><strong>70 of 100</strong><span>4 below this runner’s usual</span></dd></div>
+        <div class="readout__row"><dt>Exposure</dt><dd><strong>102</strong><span>Impact-weighted strides, 100 = a usual tempo</span></dd></div>
+        <div class="readout__row"><dt>Impact</dt><dd><strong>+8%</strong><span>Against this runner’s usual tempo</span></dd></div>
+      </dl>
+      <p class="fine muted" style="margin-top:20px">Example run. A change in movement is a pattern to review alongside pace, terrain, effort and how the athlete feels, not a verdict on its own.</p>
+    </div>
+  </section>
+
+  <section class="band band--cream" aria-labelledby="core-title">
+    <div class="container">
+      <div class="head">
+        <h2 class="h2" id="core-title">Four measurements, each against the runner’s own normal.</h2>
+        <p class="lede">No universal score. Every number is compared with the same athlete on the same kind of run.</p>
+      </div>
+      <div class="measures measures--2">
+        <div class="measure-cell"><h3 class="h3">Personal baseline</h3><p class="measure-cell__unit">per run type, from the last 8 runs</p><p>Easy, steady, tempo, intervals, long and race each get their own usual once three runs are logged.</p></div>
+        <div class="measure-cell"><h3 class="h3">Movement drift</h3><p class="measure-cell__unit">mile where change began</p><p>Compares every 30 seconds of the main effort with its own start. Warm-ups, cool-downs and the jogs between intervals are left out automatically.</p></div>
+        <div class="measure-cell"><h3 class="h3">Consistency</h3><p class="measure-cell__unit">0 to 100</p><p>How alike each stride is to its neighbours. Slow drift doesn’t lower it; scrappy, uneven running does.</p></div>
+        <div class="measure-cell"><h3 class="h3">Weekly load</h3><p class="measure-cell__unit">last 7 days vs prior 4 weeks</p><p>Miles from the watch, or minutes when distance is missing, labelled steady, building, sharp jump, lighter or much lighter.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--night" aria-labelledby="coach-title">
+    <div class="container split split--wide-left">
+      <div class="panel" role="img" aria-label="Example team board listing athletes with last-7-day miles, drift on their latest run and a status">
+        <div class="panel__bar"><strong>Team, this week</strong><span>Tuesday’s tempo</span></div>
+        <table>
+          <thead><tr><th scope="col">Athlete</th><th scope="col">Last 7 days</th><th scope="col">Drift</th><th scope="col">Consistency</th><th scope="col">Status</th></tr></thead>
+          <tbody>
+            <tr><td>J. Ellis</td><td>55.6 mi, +37%</td><td>Held form</td><td>76</td><td><span class="chip chip--review">Review</span></td></tr>
+            <tr><td>M. Chen</td><td>36.8 mi</td><td>Mile 3.5</td><td>70</td><td><span class="chip chip--review">Review</span></td></tr>
+            <tr><td>L. Brooks</td><td>37.3 mi</td><td>Mile 5.7</td><td>78</td><td><span class="chip chip--watch">Watch</span></td></tr>
+            <tr><td>P. Nair</td><td>38.5 mi</td><td>Held form</td><td>81</td><td><span class="chip chip--ok">On track</span></td></tr>
+            <tr><td>N. Kim</td><td>42.3 mi</td><td>Held form</td><td>79</td><td><span class="chip chip--ok">On track</span></td></tr>
+          </tbody>
+        </table>
+        <p class="panel__note">Example athletes.</p>
+      </div>
+      <div class="stack">
+        <p class="audience__who">For coaches</p>
+        <h2 class="h2" id="coach-title">The whole roster, sorted by who needs a conversation.</h2>
+        <ul class="ticks">
+          <li>Everyone who ran the same session, ordered by when their movement changed</li>
+          <li>Mileage jumps and drops against each athlete’s last four weeks</li>
+          <li>Training plan and morning check-ins in the same app</li>
+          <li>Live view of athletes running right now</li>
+        </ul>
+        <p class="muted">Athletes see their own runs and baselines. Coaches see everything, including all six stride measurements and left–right balance when two pods are worn.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--stage has-bg" aria-labelledby="podsum-title">
+    <div class="bg-render bg-render--left" aria-hidden="true"><img src="../assets/img/pods-front.jpg" alt="" width="1920" height="1080" loading="lazy"></div>
+    <div class="container">
+      <div class="stack bg-copy bg-copy--right">
+        <h2 class="h2" id="podsum-title">One pod, or one on each leg.</h2>
+        <p class="lede">One pod gives every measurement except left–right balance. Add a second pod on the other leg to compare sides.</p>
+        <p class="muted">Pace, terrain, footwear, surface and how the pod is strapped all influence movement data. That’s why every comparison is against the same athlete, on the same kind of run.</p>
+        <p><a class="link" href="../pod/">Pod specifications</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--blush" id="faq" aria-labelledby="faq-title">
+    <div class="container faq">
+      <div class="stack">
+        <h2 class="h2" id="faq-title">A few things to know</h2>
+        <p class="muted">More questions? <a class="link" href="../contact/?role=athlete">Get in touch.</a></p>
+      </div>
+      <div class="faq__list" data-accordion data-open-desktop>
+        <details class="faq__item" open>
+          <summary>Does MackRun replace a GPS watch?</summary>
+          <p class="faq__a">No. MackRun works alongside your watch. Distance comes from the watch; MackRun adds what the shin can measure.</p>
+        </details>
+        <details class="faq__item">
+          <summary>Does MackRun measure fatigue?</summary>
+          <p class="faq__a">Not directly. It measures how movement changes. Pace, terrain, footwear and effort can change movement too, so drift is something to review in context.</p>
+        </details>
+        <details class="faq__item">
+          <summary>Does MackRun give medical advice?</summary>
+          <p class="faq__a">No. MackRun is not a medical device and is not intended to diagnose, treat, cure or prevent any disease. Use it alongside your coach and qualified professionals.</p>
+        </details>
+        <details class="faq__item">
+          <summary>Who is it built for?</summary>
+          <p class="faq__a">Cross-country and track programs, and runners who want to understand their movement as well as their pace.</p>
+        </details>
+        <details class="faq__item">
+          <summary>Can my team try it?</summary>
+          <p class="faq__a">We’re talking with cross-country and track coaches about early pilots. <a class="link" href="../contact/?role=coach">Tell us about your program.</a></p>
+        </details>
+      </div>
+    </div>
+  </section>
+  <section class="band band--cream band--tight">
+    <div class="container">
+      <div class="cta">
+        <div class="cta__bg" aria-hidden="true"><img src="../assets/img/pod-background.jpg" alt="" width="1920" height="1080" loading="lazy"></div>
+        <div>
+          <h2 class="h2">Bring MackRun to your program.</h2>
+          <p>Tell us about your team, your season and what you’d want to see, and we’ll follow up about a pilot.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn--light" href="../contact/?role=coach">Talk to us about your team</a>
+          <a class="btn btn--line" style="border-color:rgba(251,248,247,.45);color:var(--cream)" href="../contact/?role=athlete">I’m an athlete</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__top">
+      <div>
+        <a class="brand" href="../" aria-label="MackRun home">
+          <img src="../assets/img/logo-light.svg" alt="" width="28" height="28">
+          <span>MackRun</span>
+        </a>
+        <p class="site-footer__tagline">Lower-leg movement and activity, measured at the shin.</p>
+      </div>
+      <div class="site-footer__cols">
+        <div class="site-footer__col">
+          <h2>Product</h2>
+          <a href="../clinics/">Clinics &amp; Patients</a>
+          <a href="../athletes-coaches/">Athletes &amp; Coaches</a>
+          <a href="../pod/">The Pod</a>
+        </div>
+        <div class="site-footer__col">
+          <h2>Details</h2>
+          <a href="../pod/#specs">Specifications</a>
+          <a href="../pod/#privacy">Privacy and data</a>
+          <a href="../clinics/#faq">Questions</a>
+        </div>
+        <div class="site-footer__col">
+          <h2>Company</h2>
+          <a href="../contact/">Contact</a>
+          <a href="mailto:mayur.srinivas@mackrun.tech">mayur.srinivas@mackrun.tech</a>
+        </div>
+      </div>
+    </div>
+    <div class="site-footer__bottom">
+      <p>© 2026 MackRun</p>
+      <p class="site-footer__legal">MackRun is a movement and activity tracking product in development. It is not a medical device and is not intended to diagnose, treat, cure or prevent any disease. Athlete examples on this page are illustrative.</p>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

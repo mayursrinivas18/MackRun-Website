@@ -10,7 +10,8 @@
 const ROLES = {
   clinic: 'Physical therapist or clinic',
   patient: 'Patient',
-  athlete: 'Individual runner or athlete',
+  athlete: 'Athlete',
+  coach: 'Coach',
   team: 'Sports team or league',
   research: 'Researcher',
   investor: 'Investor',

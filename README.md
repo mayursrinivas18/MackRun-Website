@@ -26,24 +26,64 @@ To check the mobile layout, open the browser dev tools and switch to a phone-siz
 
 ## Pages
 
-| URL           | File                   | Figma frame                         |
-|---------------|------------------------|-------------------------------------|
-| `/`           | `index.html`           | Home · Desktop / Home · Mobile      |
-| `/clinics/`   | `clinics/index.html`   | For clinics · Desktop               |
-| `/athletes/`  | `athletes/index.html`  | For patients & athletes · Desktop   |
-| `/pod/`       | `pod/index.html`       | The pod · Desktop                   |
-| `/contact/`   | `contact/index.html`   | Contact · Desktop                   |
+| URL                   | File                          |
+|-----------------------|-------------------------------|
+| `/`                   | `index.html`                  |
+| `/clinics/`           | `clinics/index.html` (Clinics & Patients) |
+| `/athletes-coaches/`  | `athletes-coaches/index.html` (Athletes & Coaches) |
+| `/pod/`               | `pod/index.html`              |
+| `/contact/`           | `contact/index.html`          |
 
-`athletes.html` is kept only as a redirect to `/athletes/` so old links keep working.
+`athletes-coaches-patients/`, `athletes/` and `athletes.html` redirect to `/athletes-coaches/` so old links keep working.
+
+## v3 notes
+
+- One stylesheet: `assets/css/site.css`. The old per-page stylesheets were removed.
+- Typeface: Archivo, self-hosted in `assets/fonts/` with its width axis (SIL Open Font License).
+- Wording rule: movement and activity only. No Achilles, recovery or other medical claims;
+  the footer carries the wellness disclaimer.
+- Renders sit in the background and fade into the dark bands (`.bg-render`, `.stage__product`).
+  The fades are two plain gradients on nested elements, so they work without `mask-composite`.
+  On phones the render moves above the text.
+- The contact form, `assets/js/contact.js` and `api/contact.js` work as before.
+
+## The 3D pod (`/pod/#explore`)
+
+- **Model:** `assets/models/mackrun-pod.glb`, made from the Blender export with the floor planes removed,
+  centred and Draco-compressed (3.4 MB down to 155 KB).
+- **Viewer:** Google `<model-viewer>`, self-hosted in `assets/js/vendor/` with the Draco decoder (see the README there).
+  Nothing loads from another domain.
+- **Behaviour:** `assets/js/pod-viewer.js`. The pod turns slowly until someone drags it, then waits 5 seconds and carries on.
+  The feature buttons turn it to each part. People who have reduced motion turned on get no spin.
+  Arrow keys turn it when the viewer is focused.
+- **Feature angles:** the `FEATURES` table at the top of `pod-viewer.js`. `theta` turns around the pod, `phi` tilts it
+  (0 is straight down from above), and the target is in metres from the pod's centre.
+- **Markers:** the `<button class="hotspot">` elements inside `<model-viewer>` in `pod/index.html`.
+  `data-position` is in metres from the pod's centre and `data-normal` is the way that surface faces.
+- **Still image:** `assets/img/pod-3d-poster.webp` shows while the model loads, or if a browser can't show 3D.
+- **Phones:** "See it at real size" appears on phones that support AR and places the pod at 1:1.
+
+**To swap in a new model:** in Blender, export only the pod (no floor planes) as `.glb`, then run
+
+```
+npx @gltf-transform/cli center pod.glb pod-centred.glb
+npx @gltf-transform/cli draco pod-centred.glb assets/models/mackrun-pod.glb
+```
+
+If the shape changes, check the marker positions and the size figures in the "Low profile" text.
 
 ## Structure
 
 ```
 assets/
-  css/site.css     shared tokens, header, menu, buttons, cards, footer, mobile rules
-  css/<page>.css   page-specific styles
+  css/site.css     all styles: tokens, header, menu, sections, charts, footer, mobile rules
+  fonts/           Archivo (width axis), self-hosted
   js/site.js       mobile menu + FAQ accordions
-  img/             renders and logo exported from Figma
+  js/contact.js    contact form
+  js/pod-viewer.js 3D pod: turntable, drag, feature buttons
+  js/vendor/       model-viewer and the Draco decoder (self-hosted)
+  models/          mackrun-pod.glb
+  img/             renders and logo
 ```
 
 ## Before going live
@@ -53,8 +93,8 @@ assets/
   same file name; images are shown uncropped at their own aspect ratio.
 - **On-body photo:** `assets/img/pod-ankle.jpg` is a placeholder render until a real photo exists.
 - **Spec wording** on `/pod/` (~56 h battery, sync, wear detection) still needs a team check (per Figma notes).
-- Product features and movement metrics are described as concepts under development, not validated
-  clinical or performance outputs.
+- Movement measurements are described as product features, never as medical findings. Example data
+  (landing log, mile strip, dashboards) is illustrative and labelled as such on each page.
 
 ## Contact form
 

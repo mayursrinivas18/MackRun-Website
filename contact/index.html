@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Contact | MackRun</title>
-<meta name="description" content="Tell us about your clinic, your team or your research, and we'll follow up to talk through a pilot. Or write to mayur.srinivas@mackrun.tech.">
-<meta name="theme-color" content="#FBF8F7">
-<link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>Contact MackRun</title>
+<meta name="description" content="Request a pilot for your clinic or team, or get in touch with MackRun.">
+<meta name="theme-color" content="#1C1618">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/img/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/site.css">
-<link rel="stylesheet" href="../assets/css/contact.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -19,66 +19,48 @@
 <header class="site-header">
   <div class="container site-header__bar">
     <a class="brand" href="../" aria-label="MackRun home">
-      <img src="../assets/img/logo.svg" alt="" width="30" height="30">
+      <img src="../assets/img/logo-light.svg" alt="" width="28" height="28">
       <span>MackRun</span>
     </a>
     <nav class="nav" aria-label="Main">
-      <a href="../clinics/">For clinics</a>
-      <a href="../athletes/">For patients &amp; athletes</a>
-      <a href="../pod/">The pod</a>
+      <a href="../clinics/">Clinics & Patients</a>
+      <a href="../athletes-coaches/">Athletes & Coaches</a>
+      <a href="../pod/">The Pod</a>
       <a href="../contact/" aria-current="page">Contact</a>
     </nav>
-    <a class="btn btn--dark btn--sm" href="../contact/?role=clinic">Request a pilot</a>
+    <a class="btn btn--primary btn--sm" href="../contact/">Request a pilot</a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
       <span class="menu-toggle__bar"></span><span class="menu-toggle__bar"></span><span class="menu-toggle__bar"></span>
     </button>
   </div>
   <div class="mobile-menu container" id="mobile-menu">
     <nav class="mobile-menu__list" aria-label="Main">
-      <a href="../clinics/">For clinics <span aria-hidden="true">→</span></a>
-      <a href="../athletes/">For patients &amp; athletes <span aria-hidden="true">→</span></a>
-      <a href="../pod/">The pod <span aria-hidden="true">→</span></a>
-      <a href="../contact/" aria-current="page">Contact <span aria-hidden="true">→</span></a>
+      <a href="../clinics/">Clinics & Patients</a>
+      <a href="../athletes-coaches/">Athletes & Coaches</a>
+      <a href="../pod/">The Pod</a>
+      <a href="../contact/" aria-current="page">Contact</a>
     </nav>
     <div class="mobile-menu__actions">
-      <a class="btn btn--oxblood" href="../contact/?role=clinic">Request a clinic pilot</a>
-      <a class="btn btn--outline" href="../contact/?role=athlete">Get involved as an athlete</a>
+      <a class="btn btn--primary" href="../contact/?role=clinic">Request a clinic pilot</a>
+      <a class="btn btn--line" href="../contact/?role=coach">Talk to us about your team</a>
     </div>
   </div>
 </header>
 
 <main id="main">
 
-  <section class="contact" aria-labelledby="contact-title">
-    <div class="container contact__grid">
-
-      <div class="contact__intro">
-        <p class="eyebrow">Contact</p>
-        <h1 class="h1 contact__title" id="contact-title">Get in touch</h1>
-        <p class="lede contact__lede">Tell us about your clinic, your team or your research, and we'll follow up to talk through a pilot.</p>
-
-        <ul class="contact__routes" aria-label="Who's getting in touch">
-          <li>
-            <a class="contact-route" href="?role=clinic#contact-form" data-role="clinic">
-              <strong class="contact-route__title">Clinics</strong>
-              <span class="contact-route__body">Request a clinic pilot for your Achilles patients.</span>
-            </a>
-          </li>
-          <li>
-            <a class="contact-route" href="?role=athlete#contact-form" data-role="athlete">
-              <strong class="contact-route__title">Runners &amp; athletes</strong>
-              <span class="contact-route__body">Share what you'd want to see and express interest in future testing.</span>
-            </a>
-          </li>
-          <li>
-            <a class="contact-route" href="?role=team#contact-form" data-role="team">
-              <strong class="contact-route__title">Sports teams</strong>
-              <span class="contact-route__body">Talk to us about tracking Achilles health across a season.</span>
-            </a>
-          </li>
+  <section class="band band--night" aria-labelledby="contact-title">
+    <div class="container contact">
+      <div>
+        <h1 class="h1" id="contact-title">Get in touch</h1>
+        <p class="lede" style="margin-top:20px">Tell us about your clinic, your team or your research, and we’ll follow up to talk through a pilot.</p>
+        <ul class="routes" aria-label="Who's getting in touch">
+          <li><a class="route contact-route" href="?role=clinic#contact-form" data-role="clinic"><strong>Clinics</strong><span>Request a clinic pilot for your patients.</span></a></li>
+          <li><a class="route contact-route" href="?role=coach#contact-form" data-role="coach"><strong>Coaches and teams</strong><span>Tell us about your program and your season.</span></a></li>
+          <li><a class="route contact-route" href="?role=athlete#contact-form" data-role="athlete"><strong>Athletes</strong><span>Share what you’d want to see and register for future testing.</span></a></li>
+          <li><a class="route contact-route" href="?role=research#contact-form" data-role="research"><strong>Research and partners</strong><span>Collaborations, studies and investment.</span></a></li>
         </ul>
-
-        <p class="contact__email">Prefer email? Write to <a href="mailto:mayur.srinivas@mackrun.tech">mayur.srinivas@mackrun.tech</a>.</p>
+        <p class="muted" style="margin-top:24px">Prefer email? Write to <a class="link" href="mailto:mayur.srinivas@mackrun.tech">mayur.srinivas@mackrun.tech</a>.</p>
       </div>
 
       <!-- Posts to the Vercel function in api/contact.js, which emails the message via Resend -->
@@ -93,16 +75,17 @@
             <input class="field__input" id="f-email" name="email" type="email" autocomplete="email" placeholder="jane@example.com" required>
           </div>
           <div class="field field--wide">
-            <label class="field__label" for="f-org">Clinic or organization <span class="field__optional">(optional)</span></label>
+            <label class="field__label" for="f-org">Clinic, team or organization <span class="field__optional">(optional)</span></label>
             <input class="field__input" id="f-org" name="organization" type="text" autocomplete="organization" placeholder="Organization name">
           </div>
           <fieldset class="field field--wide role-picker">
-            <legend class="field__label">I'm a</legend>
+            <legend class="field__label">I’m a</legend>
             <div class="role-picker__options">
               <input type="radio" id="role-clinic" name="role" value="clinic" checked required><label for="role-clinic">Physical therapist or clinic</label>
               <input type="radio" id="role-patient" name="role" value="patient"><label for="role-patient">Patient</label>
-              <input type="radio" id="role-athlete" name="role" value="athlete"><label for="role-athlete">Individual runner or athlete</label>
-              <input type="radio" id="role-team" name="role" value="team"><label for="role-team">Sports team or league</label>
+              <input type="radio" id="role-athlete" name="role" value="athlete"><label for="role-athlete">Athlete</label>
+              <input type="radio" id="role-coach" name="role" value="coach"><label for="role-coach">Coach</label>
+              <input type="radio" id="role-team" name="role" value="team"><label for="role-team">Team or league</label>
               <input type="radio" id="role-research" name="role" value="research"><label for="role-research">Researcher</label>
               <input type="radio" id="role-investor" name="role" value="investor"><label for="role-investor">Investor</label>
               <input type="radio" id="role-other" name="role" value="other"><label for="role-other">Something else</label>
@@ -110,7 +93,7 @@
           </fieldset>
           <div class="field field--wide">
             <label class="field__label" for="f-message">Message</label>
-            <textarea class="field__input field__input--area" id="f-message" name="message" placeholder="Tell us a little about what you're looking for." required></textarea>
+            <textarea class="field__input field__input--area" id="f-message" name="message" placeholder="Tell us a little about what you’re looking for." required></textarea>
           </div>
           <div class="contact-form__hp" aria-hidden="true">
             <label for="f-gotcha">Leave this field empty</label>
@@ -118,12 +101,11 @@
           </div>
         </div>
         <div class="contact-form__foot">
-          <button class="btn btn--oxblood" type="submit">Send message</button>
+          <button class="btn btn--primary" type="submit">Send message</button>
           <p class="contact-form__status" id="form-status" role="status" aria-live="polite"></p>
         </div>
-        <p class="contact-form__fine">We'll only use your details to reply to you.</p>
+        <p class="contact-form__fine">We’ll only use your details to reply to you.</p>
       </form>
-
     </div>
   </section>
 
@@ -133,56 +115,39 @@
   <div class="container">
     <div class="site-footer__top">
       <div>
-        <a class="brand brand--light" href="../" aria-label="MackRun home">
-          <img src="../assets/img/logo-light.svg" alt="" width="30" height="30">
+        <a class="brand" href="../" aria-label="MackRun home">
+          <img src="../assets/img/logo-light.svg" alt="" width="28" height="28">
           <span>MackRun</span>
         </a>
-        <p class="site-footer__tagline">Achilles rehab you can see between visits.</p>
+        <p class="site-footer__tagline">Lower-leg movement and activity, measured at the shin.</p>
       </div>
-      <div class="site-footer__cols d-only">
+      <div class="site-footer__cols">
         <div class="site-footer__col">
-          <h2>For clinics</h2>
-          <a href="../clinics/#how-it-works">How it works</a>
-          <a href="../clinics/#measures">What it measures</a>
-          <a href="../contact/?role=clinic">Request a pilot</a>
+          <h2>Product</h2>
+          <a href="../clinics/">Clinics &amp; Patients</a>
+          <a href="../athletes-coaches/">Athletes &amp; Coaches</a>
+          <a href="../pod/">The Pod</a>
+        </div>
+        <div class="site-footer__col">
+          <h2>Details</h2>
+          <a href="../pod/#specs">Specifications</a>
+          <a href="../pod/#privacy">Privacy and data</a>
           <a href="../clinics/#faq">Questions</a>
         </div>
         <div class="site-footer__col">
-          <h2>For athletes</h2>
-          <a href="../athletes/#movement">The movement</a>
-          <a href="../athletes/#drift">Movement Drift</a>
-          <a href="../athletes/#faq">Questions</a>
-        </div>
-        <div class="site-footer__col">
-          <h2>MackRun</h2>
-          <a href="../pod/">The pod</a>
-          <a href="../pod/#privacy">Privacy</a>
+          <h2>Company</h2>
           <a href="../contact/">Contact</a>
           <a href="mailto:mayur.srinivas@mackrun.tech">mayur.srinivas@mackrun.tech</a>
-        </div>
-      </div>
-      <div class="site-footer__cols m-only">
-        <div class="site-footer__col">
-          <h2>Product</h2>
-          <a href="../clinics/">For clinics</a>
-          <a href="../athletes/">For patients &amp; athletes</a>
-          <a href="../pod/">The pod</a>
-        </div>
-        <div class="site-footer__col">
-          <h2>Company</h2>
-          <a href="../pod/#privacy">Privacy</a>
-          <a href="../contact/">Contact</a>
         </div>
       </div>
     </div>
     <div class="site-footer__bottom">
       <p>© 2026 MackRun</p>
-      <p class="site-footer__legal">MackRun is in development and has not been cleared by the FDA. It is not intended to diagnose, treat, cure or prevent any disease. Patient examples on this page are illustrative.</p>
+      <p class="site-footer__legal">MackRun is a movement and activity tracking product in development. It is not a medical device and is not intended to diagnose, treat, cure or prevent any disease. </p>
     </div>
   </div>
 </footer>
-
-<script src="../assets/js/site.js"></script>
-<script src="../assets/js/contact.js"></script>
+<script src="../assets/js/site.js" defer></script>
+<script src="../assets/js/contact.js" defer></script>
 </body>
 </html>

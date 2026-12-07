@@ -1,0 +1,136 @@
+// The 3D pod on /pod/: a slow turntable, drag to rotate, and feature buttons
+// that bring each part of the pod round to face the viewer.
+(function () {
+  const viewer = document.getElementById('pod-3d');
+  if (!viewer || !window.customElements) return;
+  // Wait for <model-viewer> to be defined, so its properties are real setters, not plain fields.
+  customElements.whenDefined('model-viewer').then(() => start(viewer));
+})();
+
+function start(viewer) {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const buttons = Array.from(document.querySelectorAll('[data-feature-button]'));
+  const hotspots = Array.from(viewer.querySelectorAll('[data-feature]'));
+  const turnOut = document.querySelector('[data-readout="turn"]');
+  const tiltOut = document.querySelector('[data-readout="tilt"]');
+
+  // theta turns around the pod (0 = the end without the port), phi tilts from above (0) to below (180).
+  // Targets are in metres from the centre of the pod; radius is relative to the framed view.
+  const FEATURES = {
+    whole:   { theta: 35,  phi: 64,  radius: 'auto', target: 'auto' },
+    base:    { theta: 18,  phi: 104, radius: 'auto', target: '0m -0.002m 0m' },
+    slots:   { theta: 68,  phi: 38,  radius: '82%',  target: '0.006m 0m 0m' },
+    profile: { theta: 90,  phi: 90,  radius: 'auto', target: 'auto' },
+    port:    { theta: 205, phi: 74,  radius: '72%',  target: '-0.004m 0.003m -0.010m' },
+  };
+
+  const SPIN_DEG_PER_SEC = 14;
+  const RESUME_AFTER_MS = 5000;
+  const deg = (rad) => (rad * 180) / Math.PI;
+
+  let active = 'whole';
+  let theta = FEATURES.whole.theta;
+  let phi = FEATURES.whole.phi;
+  let spinning = !reduceMotion;
+  let holding = false;
+  let onScreen = true;
+  let lastFrame = 0;
+  let resumeTimer = 0;
+
+  const orbit = (t, p, r) => `${t}deg ${p}deg ${r}`;
+
+  // The copy of `target` (± whole turns) closest to `from`, so the pod never swings the long way round.
+  const nearestTurn = (from, target) => target + 360 * Math.round((from - target) / 360);
+
+  function setActive(key) {
+    active = key;
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.featureButton === key)));
+    hotspots.forEach((h) => h.classList.toggle('is-active', h.dataset.feature === key));
+  }
+
+  function select(key) {
+    const f = FEATURES[key];
+    if (!f) return;
+    setActive(key);
+    clearTimeout(resumeTimer);
+    theta = nearestTurn(deg(viewer.getCameraOrbit().theta), f.theta);
+    phi = f.phi;
+    viewer.cameraTarget = f.target;
+    viewer.cameraOrbit = orbit(theta, phi, f.radius);
+    spinning = key === 'whole' && !reduceMotion;
+  }
+
+  function tick(now) {
+    if (spinning && onScreen && !holding) {
+      const dt = lastFrame ? Math.min(now - lastFrame, 100) / 1000 : 0;
+      theta += SPIN_DEG_PER_SEC * dt;
+      viewer.cameraOrbit = orbit(theta, phi, 'auto');
+    }
+    lastFrame = now;
+    requestAnimationFrame(tick);
+  }
+
+  function showReadout() {
+    const o = viewer.getCameraOrbit();
+    const turn = ((deg(o.theta) % 360) + 360) % 360;
+    if (turnOut) turnOut.textContent = String(Math.round(turn) % 360).padStart(3, '0') + '°';
+    if (tiltOut) tiltOut.textContent = Math.round(deg(o.phi)) + '°';
+  }
+
+  // The visitor takes over: stop the turntable while they hold the pod, then carry on from their angle.
+  function takeOver() {
+    holding = true;
+    spinning = false;
+    clearTimeout(resumeTimer);
+  }
+  function letGo() {
+    if (!holding) return;
+    holding = false;
+    clearTimeout(resumeTimer);
+    if (active !== 'whole' || reduceMotion) return;
+    resumeTimer = setTimeout(() => {
+      const o = viewer.getCameraOrbit();
+      theta = deg(o.theta);
+      phi = deg(o.phi);
+      spinning = active === 'whole';
+    }, RESUME_AFTER_MS);
+  }
+
+  viewer.addEventListener('camera-change', showReadout);
+  viewer.addEventListener('pointerdown', (e) => {
+    if (!e.target.closest || !e.target.closest('.hotspot, [slot="ar-button"]')) takeOver();
+  });
+  window.addEventListener('pointerup', letGo);
+  window.addEventListener('pointercancel', letGo);
+  viewer.addEventListener('keydown', (e) => {
+    if (e.key.startsWith('Arrow')) { takeOver(); letGo(); }
+  });
+
+  buttons.forEach((b) => b.addEventListener('click', () => select(b.dataset.featureButton)));
+  hotspots.forEach((h) => h.addEventListener('click', () => select(h.dataset.feature)));
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver((entries) => {
+      onScreen = entries[0].isIntersecting;
+      lastFrame = 0;
+    }).observe(viewer);
+  }
+
+  function markLoaded() {
+    const stage = viewer.closest('.explore__stage');
+    if (stage) stage.classList.add('is-loaded');
+    showReadout();
+  }
+  if (viewer.loaded) markLoaded();
+  viewer.addEventListener('load', markLoaded);
+  // No WebGL or the model failed: keep the still picture, hide the loading bar and stop the turntable.
+  viewer.addEventListener('error', () => {
+    spinning = false;
+    const stage = viewer.closest('.explore__stage');
+    if (stage) stage.classList.add('is-loaded', 'is-still');
+  });
+
+  setActive('whole');
+  viewer.cameraOrbit = orbit(theta, phi, 'auto');
+  requestAnimationFrame(tick);
+}
