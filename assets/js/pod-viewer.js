@@ -1,5 +1,6 @@
-// The 3D pod on /pod/: a slow turntable, drag to rotate, and feature buttons
-// that bring each part of the pod round to face the viewer.
+// The 3D pod on /pod/: a slow turntable, drag to rotate, pinch or scroll to zoom,
+// and feature buttons that bring each part of the pod round to face the viewer.
+// Zoom limits are the radius in min-camera-orbit / max-camera-orbit on the element in pod/index.html.
 (function () {
   const viewer = document.getElementById('pod-3d');
   if (!viewer || !window.customElements) return;
@@ -31,6 +32,9 @@ function start(viewer) {
   let active = 'whole';
   let theta = FEATURES.whole.theta;
   let phi = FEATURES.whole.phi;
+  let radius = FEATURES.whole.radius;
+  // A mouse wheel only zooms once the visitor has grabbed the pod, so scrolling past it still scrolls the page.
+  let zoomArmed = false;
   let spinning = !reduceMotion;
   let holding = false;
   let onScreen = true;
@@ -55,8 +59,9 @@ function start(viewer) {
     clearTimeout(resumeTimer);
     theta = nearestTurn(deg(viewer.getCameraOrbit().theta), f.theta);
     phi = f.phi;
+    radius = f.radius;
     viewer.cameraTarget = f.target;
-    viewer.cameraOrbit = orbit(theta, phi, f.radius);
+    viewer.cameraOrbit = orbit(theta, phi, radius);
     spinning = key === 'whole' && !reduceMotion;
   }
 
@@ -64,7 +69,7 @@ function start(viewer) {
     if (spinning && onScreen && !holding) {
       const dt = lastFrame ? Math.min(now - lastFrame, 100) / 1000 : 0;
       theta += SPIN_DEG_PER_SEC * dt;
-      viewer.cameraOrbit = orbit(theta, phi, 'auto');
+      viewer.cameraOrbit = orbit(theta, phi, radius);
     }
     lastFrame = now;
     requestAnimationFrame(tick);
@@ -92,18 +97,30 @@ function start(viewer) {
       const o = viewer.getCameraOrbit();
       theta = deg(o.theta);
       phi = deg(o.phi);
+      radius = FEATURES.whole.radius; // ease back to the normal zoom as the turntable restarts
       spinning = active === 'whole';
     }, RESUME_AFTER_MS);
   }
 
   viewer.addEventListener('camera-change', showReadout);
   viewer.addEventListener('pointerdown', (e) => {
-    if (!e.target.closest || !e.target.closest('.hotspot, [slot="ar-button"]')) takeOver();
+    if (!e.target.closest || !e.target.closest('.hotspot, [slot="ar-button"]')) {
+      zoomArmed = true;
+      takeOver();
+    }
   });
+  viewer.addEventListener('pointerleave', () => { zoomArmed = false; });
+  // Runs before model-viewer's own wheel handler inside the element. A trackpad pinch arrives as a
+  // wheel event with ctrlKey set, so it always zooms; a plain wheel passes through to the page until armed.
+  viewer.addEventListener('wheel', (e) => {
+    if (!zoomArmed && !e.ctrlKey) { e.stopPropagation(); return; }
+    takeOver();
+    letGo();
+  }, { capture: true, passive: true });
   window.addEventListener('pointerup', letGo);
   window.addEventListener('pointercancel', letGo);
   viewer.addEventListener('keydown', (e) => {
-    if (e.key.startsWith('Arrow')) { takeOver(); letGo(); }
+    if (e.key.startsWith('Arrow') || e.key === 'PageUp' || e.key === 'PageDown') { takeOver(); letGo(); }
   });
 
   buttons.forEach((b) => b.addEventListener('click', () => select(b.dataset.featureButton)));
@@ -131,6 +148,6 @@ function start(viewer) {
   });
 
   setActive('whole');
-  viewer.cameraOrbit = orbit(theta, phi, 'auto');
+  viewer.cameraOrbit = orbit(theta, phi, radius);
   requestAnimationFrame(tick);
 }
