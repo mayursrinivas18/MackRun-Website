@@ -83,14 +83,14 @@
     <div class="container">
       <div class="head head--row">
         <h2 class="h2" id="explore-title">Turn it over.</h2>
-        <p class="lede">Drag to turn the pod any way you like, or pick a feature to bring it round.</p>
+        <p class="lede">Drag to turn the pod any way you like, zoom in for a closer look, or pick a feature to bring it round.</p>
       </div>
       <div class="explore">
         <div class="explore__stage">
           <model-viewer id="pod-3d" data-vendor="../assets/js/vendor/" loading="eager" src="../assets/models/mackrun-pod.glb" poster="../assets/img/pod-3d-poster.webp"
             alt="3D model of the MackRun pod. Drag to turn it."
-            camera-controls disable-zoom touch-action="pan-y" interaction-prompt="none"
-            camera-orbit="35deg 64deg auto" min-camera-orbit="auto 8deg auto" max-camera-orbit="auto 172deg auto"
+            camera-controls touch-action="pan-y" interaction-prompt="none"
+            camera-orbit="35deg 64deg auto" min-camera-orbit="auto 8deg 60%" max-camera-orbit="auto 172deg 170%"
             environment-image="neutral" exposure="1.15" shadow-intensity="0.8" shadow-softness="1" interpolation-decay="110"
             ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed">
             <button class="hotspot" data-visibility-attribute="visible" slot="hotspot-base" data-feature="base" data-position="0 -0.0048 0" data-normal="0 -1 0" aria-label="Curved base"><span class="hotspot__label">Curved base</span></button>
@@ -103,7 +103,7 @@
           <div class="explore__readout">
             <span>Turn <b data-readout="turn">035°</b></span>
             <span>Tilt <b data-readout="tilt">64°</b></span>
-            <span class="explore__hint">Drag to turn</span>
+            <span class="explore__hint">Drag to turn, pinch or scroll to zoom</span>
           </div>
         </div>
         <div class="features" aria-label="Pod features">
@@ -234,7 +234,7 @@
     </div>
     <div class="site-footer__bottom">
       <p>© 2026 MackRun</p>
-      <p class="site-footer__legal">MackRun is a movement and activity tracking product in development. It is not a medical device and is not intended to diagnose, treat, cure or prevent any disease. </p>
+      <p class="site-footer__legal">MackRun is a movement and activity tracking product in development. It is not a medical device and is not intended to diagnose, treat, cure or prevent any disease. This product has not yet been evaluated by the FDA.</p>
     </div>
   </div>
 </footer>
