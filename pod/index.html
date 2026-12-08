@@ -10,8 +10,23 @@
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../assets/img/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="canonical" href="https://mackrun.tech/pod/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MackRun">
+<meta property="og:title" content="The MackRun Pod | Small enough to forget">
+<meta property="og:description" content="Turn the MackRun pod in 3D, then see its specifications: battery, charging, sensing, wear detection, connection and how data moves.">
+<meta property="og:url" content="https://mackrun.tech/pod/">
+<meta property="og:image" content="https://mackrun.tech/assets/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Three MackRun pods, each turned to show a different side">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The MackRun Pod | Small enough to forget">
+<meta name="twitter:description" content="Turn the MackRun pod in 3D, then see its specifications: battery, charging, sensing, wear detection, connection and how data moves.">
+<meta name="twitter:image" content="https://mackrun.tech/assets/img/og-image.jpg">
 <link rel="preload" href="../assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="preload" as="image" type="image/webp" imagesrcset="../assets/img/pod-background-640.webp 640w, ../assets/img/pod-background-960.webp 960w, ../assets/img/pod-background-1440.webp 1440w, ../assets/img/pod-background-1920.webp 1920w" imagesizes="100vw" fetchpriority="high">
+<link rel="stylesheet" href="../assets/css/site.css?v=e82b1cecf1">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -28,7 +43,7 @@
       <a href="../pod/" aria-current="page">The Pod</a>
       <a href="../contact/">Contact</a>
     </nav>
-    <a class="btn btn--primary btn--sm" href="../contact/">Request a pilot</a>
+    <a class="btn btn--primary btn--sm" href="../contact/">Get in touch</a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
       <span class="menu-toggle__bar"></span><span class="menu-toggle__bar"></span><span class="menu-toggle__bar"></span>
     </button>
@@ -41,7 +56,7 @@
       <a href="../contact/">Contact</a>
     </nav>
     <div class="mobile-menu__actions">
-      <a class="btn btn--primary" href="../contact/?role=clinic">Request a clinic pilot</a>
+      <a class="btn btn--primary" href="../contact/?role=clinic">Clinics: get in touch</a>
       <a class="btn btn--line" href="../contact/?role=coach">Talk to us about your team</a>
     </div>
   </div>
@@ -50,7 +65,7 @@
 <main id="main">
 
   <section class="band band--stage has-bg" aria-labelledby="hero-title" style="padding:clamp(120px,16vw,220px) 0">
-    <div class="bg-render bg-render--full" aria-hidden="true"><img src="../assets/img/pod-background.jpg" alt="" width="1920" height="1080" fetchpriority="high"></div>
+    <div class="bg-render bg-render--full" aria-hidden="true"><picture><source type="image/webp" srcset="../assets/img/pod-background-640.webp 640w, ../assets/img/pod-background-960.webp 960w, ../assets/img/pod-background-1440.webp 1440w, ../assets/img/pod-background-1920.webp 1920w" sizes="100vw"><img src="../assets/img/pod-background.jpg" alt="" width="1920" height="1080" fetchpriority="high"></picture></div>
     <div class="container">
       <div class="hero__copy">
         <p class="audience__who">The Pod</p>
@@ -72,7 +87,7 @@
       </div>
       <div class="explore">
         <div class="explore__stage">
-          <model-viewer id="pod-3d" loading="eager" src="../assets/models/mackrun-pod.glb" poster="../assets/img/pod-3d-poster.webp"
+          <model-viewer id="pod-3d" data-vendor="../assets/js/vendor/" loading="eager" src="../assets/models/mackrun-pod.glb" poster="../assets/img/pod-3d-poster.webp"
             alt="3D model of the MackRun pod. Drag to turn it."
             camera-controls disable-zoom touch-action="pan-y" interaction-prompt="none"
             camera-orbit="35deg 64deg auto" min-camera-orbit="auto 8deg auto" max-camera-orbit="auto 172deg auto"
@@ -102,7 +117,7 @@
           </button>
           <button class="feature" type="button" data-feature-button="slots" aria-pressed="false">
             <span class="feature__name">Strap slots</span>
-            <span class="feature__text">A slot in each wing takes the soft strap, which wraps securely around the leg.</span>
+            <span class="feature__text">A slot in each wing takes the soft strap, which wraps the leg.</span>
           </button>
           <button class="feature" type="button" data-feature-button="profile" aria-pressed="false">
             <span class="feature__name">Low profile</span>
@@ -122,11 +137,11 @@
       <div class="head"><h2 class="h2" id="design-title">Shaped for the lower leg.</h2></div>
       <div class="split" style="align-items:start">
         <figure style="margin:0">
-          <div class="media"><img src="../assets/img/pods-side.jpg" alt="Three MackRun pods from the side, showing the curved base and strap slots" width="1920" height="1080" loading="lazy"></div>
+          <div class="media"><picture><source type="image/webp" srcset="../assets/img/pods-side-640.webp 640w, ../assets/img/pods-side-960.webp 960w, ../assets/img/pods-side-1440.webp 1440w, ../assets/img/pods-side-1920.webp 1920w" sizes="(min-width: 900px) 50vw, 100vw"><img src="../assets/img/pods-side.jpg" alt="Three MackRun pods from the side, showing the curved base and strap slots" width="1920" height="1080" loading="lazy" decoding="async"></picture></div>
           <figcaption class="caption"><strong>A curved base.</strong> The strap threads through slots on each side, so the pod sits flat against the shin.</figcaption>
         </figure>
         <figure style="margin:0">
-          <div class="media"><img src="../assets/img/pod-quarter.jpg" alt="An oxblood MackRun pod lying next to a US quarter for scale" width="1920" height="1080" loading="lazy"></div>
+          <div class="media"><picture><source type="image/webp" srcset="../assets/img/pod-quarter-640.webp 640w, ../assets/img/pod-quarter-960.webp 960w, ../assets/img/pod-quarter-1440.webp 1440w, ../assets/img/pod-quarter-1920.webp 1920w" sizes="(min-width: 900px) 50vw, 100vw"><img src="../assets/img/pod-quarter.jpg" alt="An oxblood MackRun pod lying next to a US quarter for scale" width="1920" height="1080" loading="lazy" decoding="async"></picture></div>
           <figcaption class="caption"><strong>Compact.</strong> Shown next to a US quarter for scale.</figcaption>
         </figure>
       </div>
@@ -142,7 +157,7 @@
         <div class="readout__row"><dt>Motion sensing</dt><dd><strong>Inertial</strong><span>Steps, landings, exercise reps and stride patterns</span></dd></div>
         <div class="readout__row"><dt>Wear detection</dt><dd><strong>Automatic</strong><span>Skin contact, temperature and movement</span></dd></div>
         <div class="readout__row"><dt>Connection</dt><dd><strong>Bluetooth, encrypted</strong><span>Paired to one phone; syncs on its own when nearby</span></dd></div>
-        <div class="readout__row"><dt>Placement</dt><dd><strong>Lower shin, above the ankle</strong><span>Secured with a soft strap</span></dd></div>
+        <div class="readout__row"><dt>Placement</dt><dd><strong>Lower shin, above the ankle</strong><span>On a soft strap</span></dd></div>
         <div class="readout__row"><dt>Configurations</dt><dd><strong>One pod, or one per leg</strong><span>Two pods add left–right comparison</span></dd></div>
         <div class="readout__row"><dt>Identity</dt><dd><strong>Serial number only</strong><span>No names stored on the pod</span></dd></div>
       </dl>
@@ -172,13 +187,13 @@
   <section class="band band--cream band--tight">
     <div class="container">
       <div class="cta">
-        <div class="cta__bg" aria-hidden="true"><img src="../assets/img/pod-background.jpg" alt="" width="1920" height="1080" loading="lazy"></div>
+        <div class="cta__bg" aria-hidden="true"><picture><source type="image/webp" srcset="../assets/img/pod-background-640.webp 640w, ../assets/img/pod-background-960.webp 960w, ../assets/img/pod-background-1440.webp 1440w, ../assets/img/pod-background-1920.webp 1920w" sizes="100vw"><img src="../assets/img/pod-background.jpg" alt="" width="1920" height="1080" loading="lazy" decoding="async"></picture></div>
         <div>
-          <h2 class="h2">See it in action.</h2>
-          <p>Pods, a charging dock and the apps, set up for your clinic or your team, with onboarding and regular check-ins.</p>
+          <h2 class="h2">See it in person.</h2>
+          <p>We’re happy to bring a pod to your clinic or your team, show you the apps and hear what you think.</p>
         </div>
         <div class="actions">
-          <a class="btn btn--light" href="../contact/">Request a pilot</a>
+          <a class="btn btn--light" href="../contact/">Get in touch</a>
           
         </div>
       </div>
@@ -211,6 +226,7 @@
         </div>
         <div class="site-footer__col">
           <h2>Company</h2>
+          <a href="../#team">Who we are</a>
           <a href="../contact/">Contact</a>
           <a href="mailto:mayur.srinivas@mackrun.tech">mayur.srinivas@mackrun.tech</a>
         </div>
@@ -222,9 +238,7 @@
     </div>
   </div>
 </footer>
-<script src="../assets/js/site.js" defer></script>
-<script>self.ModelViewerElement = self.ModelViewerElement || {}; self.ModelViewerElement.dracoDecoderLocation = new URL('../assets/js/vendor/draco/', document.baseURI).href;</script>
-<script type="module" src="../assets/js/vendor/model-viewer.min.js"></script>
-<script src="../assets/js/pod-viewer.js" defer></script>
+<script src="../assets/js/site.js?v=ac8ac83c4e" defer></script>
+<script src="../assets/js/pod-viewer.js?v=36222dd03a" defer></script>
 </body>
 </html>

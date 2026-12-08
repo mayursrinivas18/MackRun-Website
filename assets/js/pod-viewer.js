@@ -3,6 +3,33 @@
 (function () {
   const viewer = document.getElementById('pod-3d');
   if (!viewer || !window.customElements) return;
+
+  // The 3D viewer is about 1 MB of script, so it loads only when the 3D section comes near the screen
+  // (or someone taps a "Turn it in 3D" link). Until then the CSS shows the still image in its place.
+  const vendor = viewer.dataset.vendor || '/assets/js/vendor/';
+  let requested = false;
+  function load() {
+    if (requested) return;
+    requested = true;
+    self.ModelViewerElement = self.ModelViewerElement || {};
+    self.ModelViewerElement.dracoDecoderLocation = new URL(vendor + 'draco/', document.baseURI).href;
+    const script = document.createElement('script');
+    script.type = 'module';
+    script.src = vendor + 'model-viewer.min.js';
+    script.onerror = () => viewer.closest('.explore__stage')?.classList.add('is-still');
+    document.head.appendChild(script);
+  }
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) { io.disconnect(); load(); }
+    }, { rootMargin: '300px 0px' });
+    io.observe(viewer);
+  } else {
+    load();
+  }
+  document.querySelectorAll('a[href$="#explore"]').forEach((a) => a.addEventListener('click', load));
+  document.querySelectorAll('[data-feature-button]').forEach((b) => b.addEventListener('click', load));
+
   // Wait for <model-viewer> to be defined, so its properties are real setters, not plain fields.
   customElements.whenDefined('model-viewer').then(() => start(viewer));
 })();
