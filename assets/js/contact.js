@@ -41,7 +41,7 @@
   // Submit to the Vercel function (native validation runs first)
   var status = document.getElementById('form-status');
   var submitBtn = form.querySelector('button[type="submit"]');
-  var FALLBACK = 'Your message didn’t send. Try again, or email mayur.srinivas@mackrun.tech.';
+  var FALLBACK = 'Your message didn’t send. Try again, or email contact@mackrunlabs.com.';
 
   function show(message, state) {
     status.textContent = message;
@@ -73,7 +73,7 @@
         throw new Error('The form only sends on the deployed site. Locally, run "npx vercel dev" to test it.');
       }
       return res.json().catch(function () { return {}; }).then(function (body) {
-        if (!res.ok || !body.ok) throw new Error(body.error ? body.error + ' Or email mayur.srinivas@mackrun.tech.' : FALLBACK);
+        if (!res.ok || !body.ok) throw new Error(body.error ? body.error + ' Or email contact@mackrunlabs.com.' : FALLBACK);
         form.reset();
         show('Message sent. We’ll be in touch soon.', 'ok');
       });

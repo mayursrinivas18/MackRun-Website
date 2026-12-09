@@ -103,7 +103,7 @@ through [Resend](https://resend.com). Replies go straight to the sender (the ema
 
 Setup, once:
 
-1. Create a Resend account and add the domain **mackrun.tech** (Resend → Domains). Add the DNS records
+1. Create a Resend account and add the domain **mackrunlabs.com** (Resend → Domains). Add the DNS records
    it shows at your domain registrar and wait for it to verify.
 2. Create an API key (Resend → API Keys, "Sending access").
 3. In Vercel → this project → Settings → Environment Variables, add:
@@ -111,8 +111,8 @@ Setup, once:
    | Name             | Value                                         | Required |
    |------------------|-----------------------------------------------|----------|
    | `RESEND_API_KEY` | the key from step 2                           | yes      |
-   | `CONTACT_TO`     | inbox for messages (default `mayur.srinivas@mackrun.tech`) | no |
-   | `CONTACT_FROM`   | sender, on the verified domain (default `MackRun website <website@mackrun.tech>`) | no |
+   | `CONTACT_TO`     | inbox for messages (default `contact@mackrunlabs.com`) | no |
+   | `CONTACT_FROM`   | sender, on the verified domain (default `MackRun website <website@mackrunlabs.com>`) | no |
 
 4. Redeploy (or push a commit) so the function picks up the variables.
 

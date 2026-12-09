@@ -3,9 +3,9 @@
 //
 // Environment variables (Vercel → Project → Settings → Environment Variables):
 //   RESEND_API_KEY  required. API key from Resend.
-//   CONTACT_TO      optional. Where messages go. Default: mayur.srinivas@mackrun.tech
+//   CONTACT_TO      optional. Where messages go. Default: contact@mackrunlabs.com
 //   CONTACT_FROM    optional. Sender shown in the inbox; its domain must be verified
-//                   in Resend. Default: MackRun website <website@mackrun.tech>
+//                   in Resend. Default: MackRun website <website@mackrunlabs.com>
 
 const ROLES = {
   clinic: 'Physical therapist or clinic',
@@ -81,8 +81,8 @@ module.exports = async function handler(req, res) {
     return reply(req, res, 500, { ok: false, error: 'The form is not configured yet.' });
   }
 
-  const to = process.env.CONTACT_TO || 'mayur.srinivas@mackrun.tech';
-  const from = process.env.CONTACT_FROM || 'MackRun website <website@mackrun.tech>';
+  const to = process.env.CONTACT_TO || 'contact@mackrunlabs.com';
+  const from = process.env.CONTACT_FROM || 'MackRun website <website@mackrunlabs.com>';
   const roleLabel = ROLES[role];
 
   const rows = [
