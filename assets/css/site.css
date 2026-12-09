@@ -661,7 +661,7 @@ picture { display: contents; }
   .dash__legend { padding-left: 0; gap: 8px 14px; font-size: 12px; }
 }
 
-/* ── Who we are ─────────────────────────────────────────────────────────── */
+/* ── Meet the team ─────────────────────────────────────────────────────────── */
 .team-band { padding-bottom: 0; }
 .team { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 32px; }
 .person { display: grid; gap: 22px; align-content: start; border-top: 1px solid var(--line); padding-top: 28px; }
