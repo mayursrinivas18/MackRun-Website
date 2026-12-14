@@ -6,7 +6,7 @@ The design source is the Figma file **"MackRun — Website Redesign" → "v2 · 
 
 - **Run it:** [Quick start](#quick-start)
 - **Change it:** [Pages and routes](#pages-and-routes), [How it works](#how-it-works), [the 3D pod](#the-3d-pod-podexplore)
-- **Launch it:** [Open items](#whats-next-before-going-live), [Contact form setup](#contact-form)
+- **Launch it:** [Open items](#open-items), [Contact form setup](#contact-form)
 
 > **Wording rule for every page:** MackRun is a movement and activity product in development, not a medical device. No diagnosis, recovery or other medical claims; example data is labelled as illustrative. The footer carries the disclaimer.
 
@@ -110,7 +110,9 @@ sed -i '' -E "s/site\.css\?v=[a-z0-9]+/site.css?v=$v/" index.html */index.html
 
 **Retiring or renaming a page:** leave a redirect at the old path, like `athletes.html`: a `noindex` page with a script redirect, a `meta refresh` fallback and a plain link.
 
-**Images:** see [Replacing a render](#whats-next-before-going-live). Each render has a JPEG plus four `.webp` sizes.
+**Replacing a render:** `assets/img/*.jpg` are 1920×1080 exports (JPEG, quality 82), and each has
+`-640`, `-960`, `-1440` and `-1920` `.webp` versions that browsers load first. Keep the same file names and
+replace all five files, or the old render keeps showing. Images are shown uncropped at their own aspect ratio.
 
 ---
 
@@ -185,17 +187,13 @@ Read this before reaching for a framework or a CDN; each choice has a cost, list
 
 ---
 
-## What's next, before going live
+## Open items
 
 1. **Turn on the contact form:** set `RESEND_API_KEY` in Vercel (see [Contact form](#contact-form) below).
-2. **Replace the on-body placeholder:** `assets/img/pod-ankle.jpg` is a render until a real photo exists.
-3. **Confirm the spec wording** on `/pod/` (~56 h battery, sync, wear detection) with the team (per the Figma notes).
-4. **Keep the wording rule:** movement measurements are product features, never medical findings, and example data
-   (landing log, mile strip, dashboards) stays labelled as illustrative on each page.
-
-**Replacing a render:** `assets/img/*.jpg` are 1920×1080 exports (JPEG, quality 82), and each has
-`-640`, `-960`, `-1440` and `-1920` `.webp` versions that browsers load first. Keep the same file names and
-replace all five files, or the old render keeps showing. Images are shown uncropped at their own aspect ratio.
+2. **Bump the stale `?v=` values:** `site.css` and `site.js` were edited after their `?v=` was last set (Dec 8), so returning visitors may still have the old files cached. Run the bump in [Making changes](#making-changes).
+3. **Replace the on-body placeholder:** `assets/img/pod-ankle.jpg` is a render until a real photo exists.
+4. **Confirm the spec wording** on `/pod/` (~56 h battery, sync, wear detection) with the team (per the Figma notes).
+5. **Delete dead files:** the old per-page stylesheets in `assets/css/` and `images/ankle-pod.png` aren't loaded by any page.
 
 ---
 
