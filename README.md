@@ -135,15 +135,16 @@ assets/
   img/             renders and logo
 ```
 
-## Before going live
+## What's next, before going live
 
-- **Contact form:** see "Contact form" below — set `RESEND_API_KEY` in Vercel before launch.
-- **Renders:** `assets/img/*.jpg` are 1920×1080 exports (JPEG, quality 82). To replace one, keep the
-  same file name; images are shown uncropped at their own aspect ratio.
-- **On-body photo:** `assets/img/pod-ankle.jpg` is a placeholder render until a real photo exists.
-- **Spec wording** on `/pod/` (~56 h battery, sync, wear detection) still needs a team check (per Figma notes).
-- Movement measurements are described as product features, never as medical findings. Example data
-  (landing log, mile strip, dashboards) is illustrative and labelled as such on each page.
+1. **Turn on the contact form:** set `RESEND_API_KEY` in Vercel (see [Contact form](#contact-form) below).
+2. **Replace the on-body placeholder:** `assets/img/pod-ankle.jpg` is a render until a real photo exists.
+3. **Confirm the spec wording** on `/pod/` (~56 h battery, sync, wear detection) with the team (per the Figma notes).
+4. **Keep the wording rule:** movement measurements are product features, never medical findings, and example data
+   (landing log, mile strip, dashboards) stays labelled as illustrative on each page.
+
+**Replacing a render:** `assets/img/*.jpg` are 1920×1080 exports (JPEG, quality 82). Keep the same file name;
+images are shown uncropped at their own aspect ratio.
 
 ## Contact form
 
