@@ -1,20 +1,14 @@
 # MackRun Website
 
-**The marketing site for MackRun: a small pod worn above the ankle that measures how people move.**
+The public site for MackRun Labs, live at **https://mackrun.tech**. Plain HTML, CSS and JavaScript with no build step, hosted on Vercel, plus one serverless function (`api/contact.js`) that emails contact-form messages through Resend.
 
-> **Summary**
-> - **What it is:** the public site for MackRun Labs, with one page for each audience (clinics and patients, athletes and coaches), a page for the pod itself, and a contact form.
-> - **What I built:** a static HTML/CSS site from the Figma file **"MackRun — Website Redesign" → "v2 · Multi-page with renders"**, a 3D pod people can turn and inspect, and a serverless contact form that emails the team.
-> - **What's different:** no build step and no dependencies to install. Fonts, the 3D viewer and the model are self-hosted, so nothing loads from another domain, and the pod model is Draco-compressed from 3.4 MB to 155 KB.
-> - **Try it:** **https://mackrun.tech**, or run it locally with one command (see [below](#running-it-yourself)).
+The design source is the Figma file **"MackRun — Website Redesign" → "v2 · Multi-page with renders"**.
 
-![MackRun: Movement. Measurements. Insight.](assets/img/og-image.jpg)
+- **Run it:** [Quick start](#running-it-yourself)
+- **Change it:** [Pages and routes](#who-its-for-and-the-pages), [How it works](#how-it-works), [the 3D pod](#the-3d-pod-podexplore)
+- **Launch it:** [Open items](#whats-next-before-going-live), [Contact form setup](#contact-form)
 
-MackRun is a small pod worn just above the ankle. It records every step and every landing, and turns them into clear daily numbers for physical therapy clinics, athletes and coaches. This repo is the website that explains it: what the pod measures, who it's for, and how to get in touch.
-
-**Live site: https://mackrun.tech**
-
-> MackRun is a movement and activity product in development, not a medical device. Example data on the site is illustrative and labelled as such.
+> **Wording rule for every page:** MackRun is a movement and activity product in development, not a medical device. No diagnosis, recovery or other medical claims; example data is labelled as illustrative. The footer carries the disclaimer.
 
 ---
 
