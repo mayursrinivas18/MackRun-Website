@@ -65,6 +65,32 @@ flowchart LR
 
 ---
 
+## Repo layout
+
+```
+index.html, clinics/, athletes-coaches/, pod/, contact/   the five pages
+athletes/, athletes.html, athletes-coaches-patients/      redirects to /athletes-coaches/
+api/contact.js       serverless function: contact form → Resend
+vercel.json          cache headers (no rewrites or redirects)
+sitemap.xml, robots.txt
+favicon.ico
+assets/
+  css/site.css       all styles: tokens, header, menu, sections, charts, footer, mobile rules
+  css/*.css (others) old per-page stylesheets, not loaded by any page
+  fonts/             Archivo (width axis), self-hosted, SIL Open Font License
+  js/site.js         mobile menu + FAQ accordions
+  js/contact.js      contact form (fetch, with a no-JS fallback)
+  js/pod-viewer.js   3D pod: turntable, drag, feature buttons
+  js/vendor/         model-viewer and the Draco decoder (self-hosted)
+  models/            mackrun-pod.glb
+  img/               renders (JPEG + webp sizes), icons, logos, team photos, og-image
+images/ankle-pod.png not referenced by any page
+```
+
+Git ignores `.preview/` (scratch pages) and `new-renders/` (raw renders before export).
+
+---
+
 ## Making changes
 
 **The header, mobile menu and footer are copied into every page.** There are no includes or templates, so a nav or footer change has to be made in all five `index.html` files. Pages in folders use `../` paths; the home page doesn't.
@@ -162,22 +188,6 @@ Read this before reaching for a framework or a CDN; each choice has a cost, list
 - **Everything self-hosted:** fonts, model-viewer, the Draco decoder and the model. No third-party requests, nothing to disclose for them, and no outage if a CDN goes down. *Cost:* updating model-viewer means copying the vendored files by hand (`assets/js/vendor/README.md`).
 - **A real 3D model, not a turntable video.** Visitors can drag it, jump to features and see it at real size in AR, and the compressed model (155 KB) is smaller than a video. *Cost:* markers and feature angles must be redone if the shape changes.
 - **Contact form through our own function and Resend, not a form service.** Messages arrive as normal email with `reply_to` set to the sender, and the form works without JavaScript (plain POST, then a redirect). *Cost:* it needs a verified Resend domain and `RESEND_API_KEY` before it sends.
-
----
-
-## Structure
-
-```
-assets/
-  css/site.css     all styles: tokens, header, menu, sections, charts, footer, mobile rules
-  fonts/           Archivo (width axis), self-hosted
-  js/site.js       mobile menu + FAQ accordions
-  js/contact.js    contact form
-  js/pod-viewer.js 3D pod: turntable, drag, feature buttons
-  js/vendor/       model-viewer and the Draco decoder (self-hosted)
-  models/          mackrun-pod.glb
-  img/             renders and logo
-```
 
 ---
 
