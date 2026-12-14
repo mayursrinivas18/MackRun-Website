@@ -5,7 +5,8 @@ The public site for MackRun Labs, live at **https://mackrun.tech**. Plain HTML, 
 The design source is the Figma file **"MackRun — Website Redesign" → "v2 · Multi-page with renders"**.
 
 - **Run it:** [Quick start](#quick-start)
-- **Change it:** [Pages and routes](#pages-and-routes), [How it works](#how-it-works), [the 3D pod](#the-3d-pod-podexplore)
+- **Find your way:** [Pages and routes](#pages-and-routes), [Repo layout](#repo-layout), [How it works](#how-it-works)
+- **Change it:** [Making changes](#making-changes), [the 3D pod](#the-3d-pod-podexplore), [Why it's built this way](#why-its-built-this-way)
 - **Launch it:** [Open items](#open-items), [Contact form setup](#contact-form)
 
 > **Wording rule for every page:** MackRun is a movement and activity product in development, not a medical device. No diagnosis, recovery or other medical claims; example data is labelled as illustrative. The footer carries the disclaimer.
@@ -101,6 +102,8 @@ Git ignores `.preview/` (scratch pages) and `new-renders/` (raw renders before e
 v=$(git hash-object assets/css/site.css | cut -c1-10)
 sed -i '' -E "s/site\.css\?v=[a-z0-9]+/site.css?v=$v/" index.html */index.html
 ```
+
+(`sed -i ''` is the macOS form; on Linux use `sed -i`.)
 
 **Adding a page:**
 1. Create `new-page/index.html` by copying an existing folder page (it already has the `../` paths, header, footer and disclaimer).
