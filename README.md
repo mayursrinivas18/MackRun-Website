@@ -153,16 +153,15 @@ If the shape changes, check the marker positions and the size figures in the "Lo
 
 ---
 
-## Decisions and tradeoffs
+## Why it's built this way
 
-Each choice says what I picked, why, and what it costs.
+Read this before reaching for a framework or a CDN; each choice has a cost, listed after it.
 
-- **Plain HTML and CSS, no framework or build step.** Five pages of mostly fixed content don't need one, and anyone can edit a page and see it with a static server. *Cost:* the header, menu and footer are repeated in every page, so a change there has to be made in each file.
-- **One stylesheet for every page.** Tokens, components and mobile rules live in one place, and the browser caches it once for the whole site. *Cost:* `site.css` is long (about 970 lines); sections are grouped and commented to keep it navigable.
-- **Self-host everything: fonts, the 3D viewer, the Draco decoder and the model.** No third-party requests, no cookie banners for them, and the site keeps working if a CDN doesn't. *Cost:* updating model-viewer means replacing the vendored file by hand (see `assets/js/vendor/README.md`).
-- **A real 3D model instead of a turntable video.** People can drag it, jump to each feature and see it at real size in AR, and the compressed model (155 KB) is smaller than a video would be. *Cost:* a still poster is needed for browsers that can't show 3D, and markers must be re-placed if the shape changes.
-- **Movement and activity wording only.** MackRun isn't a medical device, so pages never claim to diagnose or help recovery, and example data is labelled as illustrative. *Cost:* some benefits clinics care about can't be stated directly.
-- **A serverless function and Resend for the contact form, not a form service.** Messages arrive as normal email with `reply_to` set to the sender, and the form also works without JavaScript (a plain post and redirect). *Cost:* it needs a Resend account, a verified domain and one environment variable before it sends.
+- **Plain HTML and CSS, no framework or build step.** Five mostly fixed pages don't need one, and anyone can edit a page and check it with a static server. *Cost:* shared markup is duplicated (see [Making changes](#making-changes)). If the page count grows, a static generator is the next step.
+- **One stylesheet for every page** (`assets/css/site.css`, about 970 lines). Tokens, components and mobile rules live in one place and are cached once for the whole site.
+- **Everything self-hosted:** fonts, model-viewer, the Draco decoder and the model. No third-party requests, nothing to disclose for them, and no outage if a CDN goes down. *Cost:* updating model-viewer means copying the vendored files by hand (`assets/js/vendor/README.md`).
+- **A real 3D model, not a turntable video.** Visitors can drag it, jump to features and see it at real size in AR, and the compressed model (155 KB) is smaller than a video. *Cost:* markers and feature angles must be redone if the shape changes.
+- **Contact form through our own function and Resend, not a form service.** Messages arrive as normal email with `reply_to` set to the sender, and the form works without JavaScript (plain POST, then a redirect). *Cost:* it needs a verified Resend domain and `RESEND_API_KEY` before it sends.
 
 ---
 
