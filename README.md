@@ -44,9 +44,35 @@ flowchart LR
 
 ---
 
-## v3 notes
+## How it works
 
-- One stylesheet: `assets/css/site.css`. The old per-page stylesheets were removed.
+### Architecture
+
+```mermaid
+flowchart LR
+    subgraph Browser
+        UI["Static pages<br/>HTML + one stylesheet"]
+        MV["3D pod viewer<br/>(model-viewer, self-hosted)"]
+        CF["Contact form<br/>(assets/js/contact.js)"]
+    end
+    subgraph Vercel
+        ST["Static files<br/>long-lived cache headers"]
+        FN["Serverless function<br/>api/contact.js"]
+    end
+    RS["Resend<br/>(email delivery)"]
+    INB["contact@mackrunlabs.com"]
+    UI --> ST
+    MV --> ST
+    CF --> FN
+    FN --> RS
+    RS --> INB
+```
+
+Everything the browser loads comes from this repo, served by Vercel. The only outbound call is the contact function's request to Resend. `vercel.json` sets cache headers: fonts, CSS and JS are cached for a year (their links carry a `?v=` version), images and the model for a week.
+
+### Design notes
+
+- One stylesheet: `assets/css/site.css`. The old per-page stylesheets (`home.css`, `pod.css` …) are still in `assets/css/` but no page loads them.
 - Typeface: Archivo, self-hosted in `assets/fonts/` with its width axis (SIL Open Font License).
 - Wording rule: movement and activity only. No Achilles, recovery or other medical claims;
   the footer carries the wellness disclaimer.
