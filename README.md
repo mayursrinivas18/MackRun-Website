@@ -1,7 +1,22 @@
-# MackRun website — v2 redesign
+# MackRun Website
 
-Static HTML/CSS site built from the Figma file **"MackRun — Website Redesign" → page "v2 · Multi-page with renders"**.
-No build step, no dependencies.
+**The marketing site for MackRun: a small pod worn above the ankle that measures how people move.**
+
+> **Summary**
+> - **What it is:** the public site for MackRun Labs, with one page for each audience (clinics and patients, athletes and coaches), a page for the pod itself, and a contact form.
+> - **What I built:** a static HTML/CSS site from the Figma file **"MackRun — Website Redesign" → "v2 · Multi-page with renders"**, a 3D pod people can turn and inspect, and a serverless contact form that emails the team.
+> - **What's different:** no build step and no dependencies to install. Fonts, the 3D viewer and the model are self-hosted, so nothing loads from another domain, and the pod model is Draco-compressed from 3.4 MB to 155 KB.
+> - **Try it:** **https://mackrun.tech**, or run it locally with one command (see [below](#running-it-yourself)).
+
+![MackRun: Movement. Measurements. Insight.](assets/img/og-image.jpg)
+
+MackRun is a small pod worn just above the ankle. It records every step and every landing, and turns them into clear daily numbers for physical therapy clinics, athletes and coaches. This repo is the website that explains it: what the pod measures, who it's for, and how to get in touch.
+
+**Live site: https://mackrun.tech**
+
+> MackRun is a movement and activity product in development, not a medical device. Example data on the site is illustrative and labelled as such.
+
+---
 
 ## Run it locally
 
