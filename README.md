@@ -138,17 +138,11 @@ flowchart LR
     RS --> INB
 ```
 
-Everything the browser loads comes from this repo, served by Vercel. The only outbound call is the contact function's request to Resend. `vercel.json` sets cache headers: fonts, CSS and JS are cached for a year (their links carry a `?v=` version), images and the model for a week.
+Everything the browser loads comes from this repo, served by Vercel. The only outbound call is the contact function's request to Resend. `vercel.json` sets cache headers: fonts, CSS and JS are cached for a year (bump their `?v=`; see [Making changes](#making-changes)), images and the model for a week.
 
-### Design notes
+### Render backgrounds
 
-- One stylesheet: `assets/css/site.css`. The old per-page stylesheets (`home.css`, `pod.css` …) are still in `assets/css/` but no page loads them.
-- Typeface: Archivo, self-hosted in `assets/fonts/` with its width axis (SIL Open Font License).
-- Wording rule: movement and activity only. No Achilles, recovery or other medical claims;
-  the footer carries the wellness disclaimer.
-- Renders sit in the background and fade into the dark bands (`.bg-render`, `.stage__product`).
-  The fades are two plain gradients on nested elements, so they work without `mask-composite`.
-  On phones the render moves above the text.
+Renders sit behind the text and fade into the dark bands (`.bg-render`, `.stage__product` in `site.css`). The fades are two plain gradients on nested elements, so they work without `mask-composite`. On phones the render moves above the text.
 
 ---
 
