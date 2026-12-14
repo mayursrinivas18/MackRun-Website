@@ -18,27 +18,6 @@ MackRun is a small pod worn just above the ankle. It records every step and ever
 
 ---
 
-## Run it locally
-
-You need any static file server. Python 3 is already installed on macOS and most Linux machines:
-
-```bash
-git clone https://github.com/mayursrinivas18/MackRun-Website.git
-cd MackRun-Website
-git checkout feature/figma-redesign
-python3 -m http.server 8000
-```
-
-Then open <http://localhost:8000>.
-
-Alternatives: `npx serve .` (Node) or the VS Code "Live Server" extension.
-
-> Use a server rather than double-clicking `index.html`: the pages link to folders
-> (`clinics/`, `pod/` …), which only resolve to `index.html` when served.
-
-To check the mobile layout, open the browser dev tools and switch to a phone-sized viewport
-(the Figma mobile frames are 390px wide). Below 900px the nav collapses into the menu button.
-
 ## Pages
 
 | URL                   | File                          |
@@ -134,3 +113,25 @@ Setup, once:
 Testing locally: the plain `python3 -m http.server` has no `/api` route, so the form shows a note instead
 of sending. To test sending, install the Vercel CLI and run `npx vercel dev` with the variables in a
 local `.env` file (never commit it).
+
+---
+
+## Running it yourself
+
+You need any static file server. Python 3 is already installed on macOS and most Linux machines:
+
+```bash
+git clone https://github.com/mayursrinivas18/MackRun-Website.git
+cd MackRun-Website
+python3 -m http.server 8000
+```
+
+Then open <http://localhost:8000>.
+
+Alternatives: `npx serve .` (Node) or the VS Code "Live Server" extension.
+
+> Use a server rather than double-clicking `index.html`: the pages link to folders
+> (`clinics/`, `pod/` …), which only resolve to `index.html` when served.
+
+To check the mobile layout, open the browser dev tools and switch to a phone-sized viewport
+(the Figma mobile frames are 390px wide). Below 900px the nav collapses into the menu button.
