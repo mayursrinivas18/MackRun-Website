@@ -65,6 +65,29 @@ flowchart LR
 
 ---
 
+## Making changes
+
+**The header, mobile menu and footer are copied into every page.** There are no includes or templates, so a nav or footer change has to be made in all five `index.html` files. Pages in folders use `../` paths; the home page doesn't.
+
+**Bump the `?v=` when you edit CSS or JS.** Pages load `site.css?v=…`, `site.js?v=…` and so on, and `vercel.json` caches `/assets/css/` and `/assets/js/` for a year as `immutable`. If you change a file but not its `?v=`, returning visitors keep the old one. Change the value in every page that links the file, for example:
+
+```bash
+v=$(git hash-object assets/css/site.css | cut -c1-10)
+sed -i '' -E "s/site\.css\?v=[a-z0-9]+/site.css?v=$v/" index.html */index.html
+```
+
+**Adding a page:**
+1. Create `new-page/index.html` by copying an existing folder page (it already has the `../` paths, header, footer and disclaimer).
+2. Update `<title>`, the description, `rel="canonical"` and the `og:` tags.
+3. Add it to the nav and footer in every page.
+4. Add it to `sitemap.xml`.
+
+**Retiring or renaming a page:** leave a redirect at the old path, like `athletes.html`: a `noindex` page with a script redirect, a `meta refresh` fallback and a plain link.
+
+**Images:** see [Replacing a render](#whats-next-before-going-live). Each render has a JPEG plus four `.webp` sizes.
+
+---
+
 ## How it works
 
 ### Architecture
