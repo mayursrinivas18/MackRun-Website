@@ -18,17 +18,31 @@ MackRun is a small pod worn just above the ankle. It records every step and ever
 
 ---
 
-## Pages
+## Who it's for, and the pages
 
-| URL                   | File                          |
-|-----------------------|-------------------------------|
-| `/`                   | `index.html`                  |
-| `/clinics/`           | `clinics/index.html` (Clinics & Patients) |
-| `/athletes-coaches/`  | `athletes-coaches/index.html` (Athletes & Coaches) |
-| `/pod/`               | `pod/index.html`              |
-| `/contact/`           | `contact/index.html`          |
+| Visitor | Page | What they get |
+|---|---|---|
+| **Physical therapy clinics and patients** | `/clinics/` (`clinics/index.html`) | "See the days between visits": wear time, home exercises, daily activity and impact load before the next session |
+| **Athletes and coaches** | `/athletes-coaches/` (`athletes-coaches/index.html`) | "Know each runner's normal": movement drift by mile, stride consistency, week-to-week mileage |
+| **Anyone curious about the hardware** | `/pod/` (`pod/index.html`) | The pod in 3D, its specifications, privacy and data |
+| **Anyone ready to talk** | `/contact/` (`contact/index.html`) | A form that emails the team |
+| **Everyone, first** | `/` (`index.html`) | What MackRun measures, who it's for, and the team |
+
+```mermaid
+flowchart LR
+    H["Home /"] --> C["Clinics & Patients<br/>/clinics/"]
+    H --> A["Athletes & Coaches<br/>/athletes-coaches/"]
+    H --> P["The Pod<br/>/pod/"]
+    C --> K["Contact<br/>/contact/"]
+    A --> K
+    P --> K
+    H --> K
+    O["Old links:<br/>/athletes/, /athletes.html,<br/>/athletes-coaches-patients/"] -.redirect.-> A
+```
 
 `athletes-coaches-patients/`, `athletes/` and `athletes.html` redirect to `/athletes-coaches/` so old links keep working.
+
+---
 
 ## v3 notes
 
