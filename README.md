@@ -165,6 +165,14 @@ Setup, once:
 
 4. Redeploy (or push a commit) so the function picks up the variables.
 
+**Security in brief** (`api/contact.js`):
+- **Only POST is accepted;** anything else gets a 405.
+- **Input is checked on the server:** name, a valid email and a message are required, each field has a length limit, and the role must be one of a fixed list.
+- **No header or HTML injection:** single-line fields have control characters and newlines stripped, and every value is HTML-escaped before it goes into the email.
+- **Spam:** a hidden honeypot field (`_gotcha`). Anything that fills it gets a success reply and no email is sent.
+- **The API key stays on the server** in a Vercel environment variable; it never reaches the browser.
+- **Not covered:** there is no rate limit or CAPTCHA, so a determined bot that skips the honeypot can still send mail.
+
 Testing locally: the plain `python3 -m http.server` has no `/api` route, so the form shows a note instead
 of sending. To test sending, install the Vercel CLI and run `npx vercel dev` with the variables in a
 local `.env` file (never commit it).
