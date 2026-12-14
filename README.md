@@ -79,7 +79,8 @@ Everything the browser loads comes from this repo, served by Vercel. The only ou
 - Renders sit in the background and fade into the dark bands (`.bg-render`, `.stage__product`).
   The fades are two plain gradients on nested elements, so they work without `mask-composite`.
   On phones the render moves above the text.
-- The contact form, `assets/js/contact.js` and `api/contact.js` work as before.
+
+---
 
 ## The 3D pod (`/pod/#explore`)
 
@@ -135,6 +136,8 @@ assets/
   img/             renders and logo
 ```
 
+---
+
 ## What's next, before going live
 
 1. **Turn on the contact form:** set `RESEND_API_KEY` in Vercel (see [Contact form](#contact-form) below).
@@ -146,6 +149,8 @@ assets/
 **Replacing a render:** `assets/img/*.jpg` are 1920×1080 exports (JPEG, quality 82), and each has
 `-640`, `-960`, `-1440` and `-1920` `.webp` versions that browsers load first. Keep the same file names and
 replace all five files, or the old render keeps showing. Images are shown uncropped at their own aspect ratio.
+
+---
 
 ## Contact form
 
