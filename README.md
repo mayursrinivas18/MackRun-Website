@@ -106,6 +106,21 @@ npx @gltf-transform/cli draco pod-centred.glb assets/models/mackrun-pod.glb
 
 If the shape changes, check the marker positions and the size figures in the "Low profile" text.
 
+---
+
+## Decisions and tradeoffs
+
+Each choice says what I picked, why, and what it costs.
+
+- **Plain HTML and CSS, no framework or build step.** Five pages of mostly fixed content don't need one, and anyone can edit a page and see it with a static server. *Cost:* the header, menu and footer are repeated in every page, so a change there has to be made in each file.
+- **One stylesheet for every page.** Tokens, components and mobile rules live in one place, and the browser caches it once for the whole site. *Cost:* `site.css` is long (about 970 lines); sections are grouped and commented to keep it navigable.
+- **Self-host everything: fonts, the 3D viewer, the Draco decoder and the model.** No third-party requests, no cookie banners for them, and the site keeps working if a CDN doesn't. *Cost:* updating model-viewer means replacing the vendored file by hand (see `assets/js/vendor/README.md`).
+- **A real 3D model instead of a turntable video.** People can drag it, jump to each feature and see it at real size in AR, and the compressed model (155 KB) is smaller than a video would be. *Cost:* a still poster is needed for browsers that can't show 3D, and markers must be re-placed if the shape changes.
+- **Movement and activity wording only.** MackRun isn't a medical device, so pages never claim to diagnose or help recovery, and example data is labelled as illustrative. *Cost:* some benefits clinics care about can't be stated directly.
+- **A serverless function and Resend for the contact form, not a form service.** Messages arrive as normal email with `reply_to` set to the sender, and the form also works without JavaScript (a plain post and redirect). *Cost:* it needs a Resend account, a verified domain and one environment variable before it sends.
+
+---
+
 ## Structure
 
 ```
