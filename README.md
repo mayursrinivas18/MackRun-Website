@@ -4,11 +4,35 @@ The public site for MackRun Labs, live at **https://mackrun.tech**. Plain HTML, 
 
 The design source is the Figma file **"MackRun — Website Redesign" → "v2 · Multi-page with renders"**.
 
-- **Run it:** [Quick start](#running-it-yourself)
+- **Run it:** [Quick start](#quick-start)
 - **Change it:** [Pages and routes](#who-its-for-and-the-pages), [How it works](#how-it-works), [the 3D pod](#the-3d-pod-podexplore)
 - **Launch it:** [Open items](#whats-next-before-going-live), [Contact form setup](#contact-form)
 
 > **Wording rule for every page:** MackRun is a movement and activity product in development, not a medical device. No diagnosis, recovery or other medical claims; example data is labelled as illustrative. The footer carries the disclaimer.
+
+---
+
+## Quick start
+
+You need any static file server. Python 3 is already installed on macOS and most Linux machines:
+
+```bash
+git clone https://github.com/mayursrinivas18/MackRun-Website.git
+cd MackRun-Website
+python3 -m http.server 8000
+```
+
+Then open <http://localhost:8000>.
+
+Alternatives: `npx serve .` (Node) or the VS Code "Live Server" extension.
+
+> Use a server rather than double-clicking `index.html`: the pages link to folders
+> (`clinics/`, `pod/` …), which only resolve to `index.html` when served.
+
+To check the mobile layout, open the browser dev tools and switch to a phone-sized viewport
+(the Figma mobile frames are 390px wide). Below 900px the nav collapses into the menu button.
+
+The contact form doesn't send from a plain static server; see [Contact form](#contact-form) for `npx vercel dev`.
 
 ---
 
@@ -177,25 +201,3 @@ Setup, once:
 Testing locally: the plain `python3 -m http.server` has no `/api` route, so the form shows a note instead
 of sending. To test sending, install the Vercel CLI and run `npx vercel dev` with the variables in a
 local `.env` file (never commit it).
-
----
-
-## Running it yourself
-
-You need any static file server. Python 3 is already installed on macOS and most Linux machines:
-
-```bash
-git clone https://github.com/mayursrinivas18/MackRun-Website.git
-cd MackRun-Website
-python3 -m http.server 8000
-```
-
-Then open <http://localhost:8000>.
-
-Alternatives: `npx serve .` (Node) or the VS Code "Live Server" extension.
-
-> Use a server rather than double-clicking `index.html`: the pages link to folders
-> (`clinics/`, `pod/` …), which only resolve to `index.html` when served.
-
-To check the mobile layout, open the browser dev tools and switch to a phone-sized viewport
-(the Figma mobile frames are 390px wide). Below 900px the nav collapses into the menu button.
