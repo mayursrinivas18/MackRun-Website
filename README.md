@@ -5,7 +5,7 @@ The public site for MackRun Labs, live at **https://mackrun.tech**. Plain HTML, 
 The design source is the Figma file **"MackRun — Website Redesign" → "v2 · Multi-page with renders"**.
 
 - **Run it:** [Quick start](#quick-start)
-- **Change it:** [Pages and routes](#who-its-for-and-the-pages), [How it works](#how-it-works), [the 3D pod](#the-3d-pod-podexplore)
+- **Change it:** [Pages and routes](#pages-and-routes), [How it works](#how-it-works), [the 3D pod](#the-3d-pod-podexplore)
 - **Launch it:** [Open items](#whats-next-before-going-live), [Contact form setup](#contact-form)
 
 > **Wording rule for every page:** MackRun is a movement and activity product in development, not a medical device. No diagnosis, recovery or other medical claims; example data is labelled as illustrative. The footer carries the disclaimer.
@@ -36,15 +36,18 @@ The contact form doesn't send from a plain static server; see [Contact form](#co
 
 ---
 
-## Who it's for, and the pages
+## Pages and routes
 
-| Visitor | Page | What they get |
+Each route is a folder with an `index.html`, so Vercel serves `/clinics/` from `clinics/index.html` with no rewrites.
+
+| Route | File | Audience |
 |---|---|---|
-| **Physical therapy clinics and patients** | `/clinics/` (`clinics/index.html`) | "See the days between visits": wear time, home exercises, daily activity and impact load before the next session |
-| **Athletes and coaches** | `/athletes-coaches/` (`athletes-coaches/index.html`) | "Know each runner's normal": movement drift by mile, stride consistency, week-to-week mileage |
-| **Anyone curious about the hardware** | `/pod/` (`pod/index.html`) | The pod in 3D, its specifications, privacy and data |
-| **Anyone ready to talk** | `/contact/` (`contact/index.html`) | A form that emails the team |
-| **Everyone, first** | `/` (`index.html`) | What MackRun measures, who it's for, and the team |
+| `/` | `index.html` | Everyone: what the pod measures, who it's for, the team |
+| `/clinics/` | `clinics/index.html` | Physical therapy clinics and patients |
+| `/athletes-coaches/` | `athletes-coaches/index.html` | Athletes and coaches |
+| `/pod/` | `pod/index.html` | The pod: 3D viewer, specifications, privacy |
+| `/contact/` | `contact/index.html` | Contact form (posts to `/api/contact`) |
+| `/api/contact` | `api/contact.js` | Serverless function, POST only |
 
 ```mermaid
 flowchart LR
