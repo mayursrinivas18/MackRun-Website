@@ -143,8 +143,9 @@ assets/
 4. **Keep the wording rule:** movement measurements are product features, never medical findings, and example data
    (landing log, mile strip, dashboards) stays labelled as illustrative on each page.
 
-**Replacing a render:** `assets/img/*.jpg` are 1920×1080 exports (JPEG, quality 82). Keep the same file name;
-images are shown uncropped at their own aspect ratio.
+**Replacing a render:** `assets/img/*.jpg` are 1920×1080 exports (JPEG, quality 82), and each has
+`-640`, `-960`, `-1440` and `-1920` `.webp` versions that browsers load first. Keep the same file names and
+replace all five files, or the old render keeps showing. Images are shown uncropped at their own aspect ratio.
 
 ## Contact form
 
