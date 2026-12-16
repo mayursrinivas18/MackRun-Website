@@ -40,6 +40,30 @@ function parseBody(req) {
   return {};
 }
 
+// Cloudflare Turnstile: confirm the widget's token server-side so direct POSTs fail.
+// shortcut: with no TURNSTILE_SECRET_KEY set the check is skipped (so deploying before setup
+// doesn't break the form); once the key is in Vercel it is enforced.
+async function passesTurnstile(token, req) {
+  const secret = process.env.TURNSTILE_SECRET_KEY;
+  if (!secret) {
+    console.warn('contact: TURNSTILE_SECRET_KEY is not set; skipping bot check');
+    return true;
+  }
+  if (!token) return false;
+  try {
+    const params = new URLSearchParams({ secret, response: String(token) });
+    const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
+    if (ip) params.set('remoteip', ip);
+    const r = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body: params });
+    const result = await r.json();
+    if (!result.success) console.warn('contact: Turnstile rejected', result['error-codes']);
+    return result.success === true;
+  } catch (err) {
+    console.error('contact: Turnstile verify failed', err);
+    return false;
+  }
+}
+
 // JSON for the page's script; a redirect back to the form for no-JS posts
 function reply(req, res, status, payload) {
   const wantsJson = String(req.headers.accept || '').includes('application/json');
@@ -58,6 +82,10 @@ module.exports = async function handler(req, res) {
 
   // Honeypot: real people never fill this hidden field. Pretend it worked.
   if (line(body._gotcha)) return reply(req, res, 200, { ok: true });
+
+  if (!(await passesTurnstile(body['cf-turnstile-response'], req))) {
+    return reply(req, res, 400, { ok: false, error: 'Please complete the human check and try again.' });
+  }
 
   const name = line(body.name);
   const email = line(body.email);
