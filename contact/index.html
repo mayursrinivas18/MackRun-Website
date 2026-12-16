@@ -114,6 +114,8 @@
             <input id="f-gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off">
           </div>
         </div>
+        <!-- Cloudflare Turnstile bot check; its site key is public. Secret lives in Vercel as TURNSTILE_SECRET_KEY -->
+        <div class="cf-turnstile" data-sitekey="0x4AAAAAAGx9KK689tfusG_H"></div>
         <div class="contact-form__foot">
           <button class="btn btn--primary" type="submit">Send message</button>
           <p class="contact-form__status" id="form-status" role="status" aria-live="polite"></p>
@@ -163,6 +165,7 @@
   </div>
 </footer>
 <script src="../assets/js/site.js?v=0439482f33" defer></script>
-<script src="../assets/js/contact.js?v=c8ce03f812" defer></script>
+<script src="../assets/js/contact.js?v=249c753fb5" defer></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </body>
 </html>

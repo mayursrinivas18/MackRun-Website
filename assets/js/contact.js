@@ -80,6 +80,7 @@
     }).catch(function (err) {
       show(err && err.message && err.message !== 'Failed to fetch' ? err.message : FALLBACK, 'error');
     }).finally(function () {
+      if (window.turnstile) turnstile.reset(); // tokens are single-use
       submitBtn.disabled = false;
       submitBtn.textContent = 'Send message';
     });
