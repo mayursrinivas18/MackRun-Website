@@ -1,6 +1,6 @@
 # MackRun Website
 
-The public site for MackRun Labs, live at **https://mackrun.tech**. Plain HTML, CSS and JavaScript with no build step, hosted on Vercel, plus one serverless function (`api/contact.js`) that emails contact-form messages through Resend.
+The public site for MackRun Labs, live at **https://mackrunlabs.com**. Plain HTML, CSS and JavaScript with no build step, hosted on Vercel, plus one serverless function (`api/contact.js`) that emails contact-form messages through Resend.
 
 The design source is the Figma file **"MackRun — Website Redesign" → "v2 · Multi-page with renders"**.
 
@@ -72,20 +72,20 @@ flowchart LR
 index.html, clinics/, athletes-coaches/, pod/, contact/   the five pages
 athletes/, athletes.html, athletes-coaches-patients/      redirects to /athletes-coaches/
 api/contact.js       serverless function: contact form → Resend
-vercel.json          cache headers (no rewrites or redirects)
+vercel.json          security and cache headers (no rewrites or redirects)
+.vercelignore        keeps tests/ out of deploys
+tests/               node --test tests for api/contact.js
 sitemap.xml, robots.txt
 favicon.ico
 assets/
   css/site.css       all styles: tokens, header, menu, sections, charts, footer, mobile rules
-  css/*.css (others) old per-page stylesheets, not loaded by any page
   fonts/             Archivo (width axis), self-hosted, SIL Open Font License
   js/site.js         mobile menu + FAQ accordions
-  js/contact.js      contact form (fetch, with a no-JS fallback)
+  js/contact.js      contact form (fetch + Cloudflare Turnstile reset)
   js/pod-viewer.js   3D pod: turntable, drag, feature buttons
   js/vendor/         model-viewer and the Draco decoder (self-hosted)
   models/            mackrun-pod.glb
   img/               renders (JPEG + webp sizes), icons, logos, team photos, og-image
-images/ankle-pod.png not referenced by any page
 ```
 
 Git ignores `.preview/` (scratch pages) and `new-renders/` (raw renders before export).
@@ -143,7 +143,7 @@ flowchart LR
     RS --> INB
 ```
 
-Everything the browser loads comes from this repo, served by Vercel. The only outbound call is the contact function's request to Resend. `vercel.json` sets cache headers: fonts, CSS and JS are cached for a year (bump their `?v=`; see [Making changes](#making-changes)), images and the model for a week.
+Everything the browser loads comes from this repo, served by Vercel, except the Cloudflare Turnstile script and widget on `/contact/`. The contact function calls Cloudflare (to verify the Turnstile token) and Resend. `vercel.json` sets security headers on every response (`X-Frame-Options: DENY`, `nosniff`, a referrer policy) and cache headers: fonts, CSS and JS are cached for a year (bump their `?v=`; see [Making changes](#making-changes)), images and the model for a week.
 
 ### Render backgrounds
 
@@ -184,19 +184,16 @@ Read this before reaching for a framework or a CDN; each choice has a cost, list
 
 - **Plain HTML and CSS, no framework or build step.** Five mostly fixed pages don't need one, and anyone can edit a page and check it with a static server. *Cost:* shared markup is duplicated (see [Making changes](#making-changes)). If the page count grows, a static generator is the next step.
 - **One stylesheet for every page** (`assets/css/site.css`, about 970 lines). Tokens, components and mobile rules live in one place and are cached once for the whole site.
-- **Everything self-hosted:** fonts, model-viewer, the Draco decoder and the model. No third-party requests, nothing to disclose for them, and no outage if a CDN goes down. *Cost:* updating model-viewer means copying the vendored files by hand (`assets/js/vendor/README.md`).
+- **Everything self-hosted:** fonts, model-viewer, the Draco decoder and the model. No third-party requests, nothing to disclose for them, and no outage if a CDN goes down. The one exception is Cloudflare Turnstile on `/contact/`, which must load from Cloudflare to work; don't remove it, or the server rejects every message. *Cost:* updating model-viewer means copying the vendored files by hand (`assets/js/vendor/README.md`).
 - **A real 3D model, not a turntable video.** Visitors can drag it, jump to features and see it at real size in AR, and the compressed model (155 KB) is smaller than a video. *Cost:* markers and feature angles must be redone if the shape changes.
-- **Contact form through our own function and Resend, not a form service.** Messages arrive as normal email with `reply_to` set to the sender, and the form works without JavaScript (plain POST, then a redirect). *Cost:* it needs a verified Resend domain and `RESEND_API_KEY` before it sends.
+- **Contact form through our own function and Resend, not a form service.** Messages arrive as normal email with `reply_to` set to the sender, and a Turnstile bot check that the server verifies. *Cost:* it needs a verified Resend domain, `RESEND_API_KEY` and `TURNSTILE_SECRET_KEY`, and the form needs JavaScript to send (the Turnstile token is made in the browser).
 
 ---
 
 ## Open items
 
-1. **Turn on the contact form:** set `RESEND_API_KEY` in Vercel (see [Contact form](#contact-form) below).
-2. **Bump the stale `?v=` values:** `site.css` and `site.js` were edited after their `?v=` was last set (Dec 8), so returning visitors may still have the old files cached. Run the bump in [Making changes](#making-changes).
-3. **Replace the on-body placeholder:** `assets/img/pod-ankle.jpg` is a render until a real photo exists.
-4. **Confirm the spec wording** on `/pod/` (~56 h battery, sync, wear detection) with the team (per the Figma notes).
-5. **Delete dead files:** the old per-page stylesheets in `assets/css/` and `images/ankle-pod.png` aren't loaded by any page.
+1. **Replace the on-body placeholder:** `assets/img/pod-ankle.jpg` is a render until a real photo exists.
+2. **Confirm the spec wording** on `/pod/` (~56 h battery, sync, wear detection) with the team (per the Figma notes).
 
 ---
 
@@ -215,6 +212,7 @@ Setup, once:
    | Name             | Value                                         | Required |
    |------------------|-----------------------------------------------|----------|
    | `RESEND_API_KEY` | the key from step 2                           | yes      |
+   | `TURNSTILE_SECRET_KEY` | Secret Key of the Cloudflare Turnstile widget (Cloudflare → Turnstile). Its Site Key is in `contact/index.html`; the widget's hostnames must include `mackrunlabs.com` and `www.mackrunlabs.com` | yes (the bot check is skipped, with a log warning, until it is set) |
    | `CONTACT_TO`     | inbox for messages (default `contact@mackrunlabs.com`) | no |
    | `CONTACT_FROM`   | sender, on the verified domain (default `MackRun website <website@mackrunlabs.com>`) | no |
 
@@ -224,9 +222,11 @@ Setup, once:
 - **Only POST is accepted;** anything else gets a 405.
 - **Input is checked on the server:** name, a valid email and a message are required, each field has a length limit, and the role must be one of a fixed list.
 - **No header or HTML injection:** single-line fields have control characters and newlines stripped, and every value is HTML-escaped before it goes into the email.
-- **Spam:** a hidden honeypot field (`_gotcha`). Anything that fills it gets a success reply and no email is sent.
+- **Spam:** a hidden honeypot field (`_gotcha`): anything that fills it gets a success reply and no email is sent. Then Cloudflare Turnstile: the server verifies the widget's token with Cloudflare, so posts without a valid token (including scripts posting straight to `/api/contact`) are rejected.
 - **The API key stays on the server** in a Vercel environment variable; it never reaches the browser.
-- **Not covered:** there is no rate limit or CAPTCHA, so a determined bot that skips the honeypot can still send mail.
+- **Not covered:** there is no rate limit, and spam typed by real people gets through.
+
+Tests: `node --test` from the repo root runs `tests/contact.test.js` (validation, honeypot and Turnstile; no network calls).
 
 Testing locally: the plain `python3 -m http.server` has no `/api` route, so the form shows a note instead
 of sending. To test sending, install the Vercel CLI and run `npx vercel dev` with the variables in a
