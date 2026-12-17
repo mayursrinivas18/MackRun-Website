@@ -663,9 +663,9 @@ picture { display: contents; }
 
 /* ── Meet the team ─────────────────────────────────────────────────────────── */
 .team-band { padding-bottom: 0; }
-.team { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 32px; }
+.team { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 40px 32px; }
 .person { display: grid; gap: 22px; align-content: start; border-top: 1px solid var(--line); padding-top: 28px; }
-.person__photo { width: 152px; height: 152px; border-radius: 50%; object-fit: cover; background: var(--blush); }
+.person__photo { width: 152px; max-width: 100%; height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover; background: var(--blush); }
 .person__role { margin-top: 6px; font-size: 15px; font-weight: 600; color: var(--oxblood); }
 @media (max-width: 900px) { .team { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) {
